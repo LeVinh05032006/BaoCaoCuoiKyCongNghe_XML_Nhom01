@@ -1,0 +1,19 @@
+@page
+@model LoiModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="section">
+    <div class="container" style="max-width:720px">
+        <div class="empty">
+            <svg class="ic"><use href="#i-buoy" /></svg>
+            <h2 class="mt1">@Model.Title</h2>
+            <p class="muted">@(Model.Detail.Length > 0 ? Model.Detail : "Rất tiếc, hệ thống không xử lý được yêu cầu này.")</p>
+            @if (Model.Code >= 500)
+            {
+                <div class="alert warn" style="text-align:left">Nếu lỗi liên quan đến CSDL, hãy vào <a href="/Admin/CauHinh">Quản trị &gt; Cấu hình kết nối</a> để kiểm tra, hoặc chuyển nguồn dữ liệu sang <b>File XML</b>.</div>
+            }
+            <div class="toolbar" style="justify-content:center"><a class="btn btn-primary" href="/">Về trang chủ</a><a class="btn btn-ghost" href="javascript:history.back()">Quay lại</a></div>
+        </div>
+    </div>
+</section>

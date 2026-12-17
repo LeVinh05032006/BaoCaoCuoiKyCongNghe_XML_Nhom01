@@ -1,0 +1,107 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Đặt vé tàu cao tốc ra đảo";
+}
+
+<section class="hero">
+    <div class="container hero-in">
+        <span class="tag"><svg class="ic"><use href="#i-waves" /></svg> Vận tải hành khách đường thủy nội địa</span>
+        <h1>Ra đảo thật nhanh,<br /><em>đi biển thật êm</em></h1>
+        <p class="lead">Đặt vé tàu cao tốc Sa Kỳ - Lý Sơn, cano Đảo Bé và tàu Cửa Đại - Cù Lao Chàm. Chọn ghế ngay trên sơ đồ tàu, nhận vé tức thì.</p>
+        <div class="hero-pills">
+            <span><svg class="ic"><use href="#i-shield" /></svg> Áo phao đầy đủ</span>
+            <span><svg class="ic"><use href="#i-clock" /></svg> Đúng giờ - nhiều chuyến mỗi ngày</span>
+            <span><svg class="ic"><use href="#i-ticket" /></svg> Chọn ghế trực tuyến</span>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="searchbox" id="mua-ve">
+        <h2><svg class="ic" style="color:var(--azure)"><use href="#i-ticket" /></svg> Mua vé trực tuyến</h2>
+        <partial name="_SearchForm" model="Model.Form" />
+        <div class="search-note">
+            <span><svg class="ic"><use href="#i-check" /></svg> Đóng bán vé trước giờ khởi hành @AppInfo.CloseMinutes phút</span>
+            <span><svg class="ic"><use href="#i-check" /></svg> Hủy vé miễn phí trước @(AppInfo.CancelMinutes / 60) giờ</span>
+            <span><svg class="ic"><use href="#i-check" /></svg> Trẻ em giảm 50%, người cao tuổi giảm 20%</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div><span class="eyebrow">Điểm đến nổi bật</span><h2>Tuyến tàu được yêu thích</h2><p>Chọn tuyến và đặt vé chỉ trong vài bước.</p></div>
+            <a class="btn btn-ghost" href="/TuyenGia">Xem tất cả tuyến &amp; giá <svg class="ic"><use href="#i-arrow" /></svg></a>
+        </div>
+        <div class="grid g3">
+            @foreach (RouteCard c in Model.Cards)
+            {
+                <a class="dest" href="/Tim?di=@c.Di&amp;den=@c.Den&amp;ngay=@DateTime.Today.ToString("yyyy-MM-dd")">
+                    <img src="~/img/@c.Img" alt="@c.Title" loading="lazy" />
+                    <span class="chip-time">@c.Badge</span>
+                    <div class="info">
+                        <h3>@c.Title</h3>
+                        <p>@c.Desc</p>
+                        <span class="price">từ <b>@Val.Money(c.FromPrice)</b> · @c.Minutes phút · @c.Km km</span>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="stats">
+            <div class="stat"><b>@Model.StatTuyen</b><span>tuyến đường thủy đang khai thác</span></div>
+            <div class="stat"><b>@Model.StatChuyen</b><span>chuyến tàu sắp khởi hành</span></div>
+            <div class="stat"><b>@Model.StatTau</b><span>tàu và cano đang hoạt động</span></div>
+            <div class="stat"><b>@Model.StatVe</b><span>vé đã được đặt trên hệ thống</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div><span class="eyebrow">Lịch chạy</span><h2>Các chuyến sắp khởi hành</h2><p>Cập nhật theo thời gian thực từ dữ liệu của hệ thống.</p></div>
+            <a class="btn btn-ghost" href="/TraCuu">Tra cứu vé của tôi</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Ngày</th><th>Giờ đi</th><th>Tuyến</th><th>Tàu</th><th class="num">Giá vé</th><th class="num">Còn trống</th><th></th></tr></thead>
+                <tbody>
+                @foreach (TripInfo t in Model.Upcoming)
+                {
+                    <tr>
+                        <td class="nowrap">@t.Ngay.ToString("dd/MM/yyyy")</td>
+                        <td><b>@t.Gio</b> <span class="muted small">→ @t.Arrive.ToString("HH:mm")</span></td>
+                        <td>@t.TenTuyen</td>
+                        <td>@t.TenTau <span class="badge blue">@t.LoaiTau</span></td>
+                        <td class="num"><b>@Val.Money(t.Gia)</b></td>
+                        <td class="num">@t.Free / @t.Capacity</td>
+                        <td class="right">
+                            @if (t.CanBook) { <a class="btn btn-primary btn-sm" href="/ChonGhe?ma=@t.MaChuyen">Chọn ghế</a> }
+                            else { <span class="badge warn">@t.Status</span> }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Vì sao chọn @AppInfo.Brand</span><h2>An toàn là ưu tiên số một</h2></div></div>
+        <div class="grid g4">
+            <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-buoy" /></svg></div><h3>Áo phao cho mọi hành khách</h3><p>Mỗi tàu trang bị đủ áo phao theo số ghế, thuyền viên hướng dẫn an toàn trước giờ chạy.</p></div>
+            <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-clock" /></svg></div><h3>Đúng giờ, nhiều chuyến</h3><p>Nhiều chuyến mỗi ngày trên các tuyến chính; chuyến tạm dừng do thời tiết sẽ báo ngay trên hệ thống.</p></div>
+            <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-ticket" /></svg></div><h3>Chọn ghế trực tuyến</h3><p>Xem sơ đồ ghế thật của từng tàu, chọn đúng chỗ ngồi yêu thích và nhận vé điện tử ngay.</p></div>
+            <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-bag" /></svg></div><h3>Hành lý thoải mái</h3><p>Khoang hành lý rộng trên tàu cao tốc, mang theo hải sản, đặc sản hay đồ lặn đều tiện lợi.</p></div>
+        </div>
+    </div>
+</section>

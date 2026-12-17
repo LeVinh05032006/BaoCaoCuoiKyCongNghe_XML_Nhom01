@@ -1,0 +1,67 @@
+@{
+    string path = (Context.Request.Path.Value ?? "/").ToLowerInvariant();
+    string Act(string p) { return path == p || path == p + "/" ? "active" : ""; }
+    string title = ViewData["Title"] as string ?? "Quản trị";
+    string sub = ViewData["Sub"] as string ?? "";
+    bool sql = Repo.UseSql;
+    var mt = System.Text.RegularExpressions.Regex.Match(path, @"^/admin/bt(\d+)");
+    string tone = mt.Success ? "t" + int.Parse(mt.Groups[1].Value) : "t0";
+    string chip = mt.Success ? "BT" + int.Parse(mt.Groups[1].Value) : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title - Quản trị @AppInfo.Brand</title>
+    <link rel="icon" href="~/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="admin">
+    <partial name="_Icons" />
+    <aside class="adm-side">
+        <a class="adm-brand" href="/"><img class="logo-img" src="~/img/logo.png" alt="@AppInfo.Brand" /><span><b>@AppInfo.Brand</b><small>Khu vực quản trị</small></span></a>
+        <nav>
+            <a class="@Act("/admin")" href="/Admin">Trang tổng quan</a>
+            <h6>XML cơ bản</h6>
+            <a class="@Act("/admin/bt01") t1" href="/Admin/Bt01"><i>BT1</i>Tuyến tàu · XmlDocument</a>
+            <a class="@Act("/admin/bt02") t2" href="/Admin/Bt02"><i>BT2</i>Khách hàng · ứng dụng + XML</a>
+            <h6>CSDL ⇄ XML</h6>
+            <a class="@Act("/admin/bt03") t3" href="/Admin/Bt03"><i>BT3</i>SQL Server → XML</a>
+            <a class="@Act("/admin/bt04") t4" href="/Admin/Bt04"><i>BT4</i>XML → SQL Server</a>
+            <a class="@Act("/admin/bt09") t9" href="/Admin/Bt09"><i>BT9</i>MySQL → XML</a>
+            <a class="@Act("/admin/bt10") t10" href="/Admin/Bt10"><i>BT10</i>Đọc XML → lưu CSDL</a>
+            <a class="@Act("/admin/bt11") t11" href="/Admin/Bt11"><i>BT11</i>Đồng bộ MySQL → SQL</a>
+            <h6>XDocument · LINQ</h6>
+            <a class="@Act("/admin/bt05") t5" href="/Admin/Bt05"><i>BT5</i>Chuyến tàu · XDocument</a>
+            <a class="@Act("/admin/bt06") t6" href="/Admin/Bt06"><i>BT6</i>Truy vấn LINQ to XML</a>
+            <h6>XSLT · Báo cáo</h6>
+            <a class="@Act("/admin/bt07") t7" href="/Admin/Bt07"><i>BT7</i>XML → HTML (XSLT)</a>
+            <a class="@Act("/admin/bt08") t8" href="/Admin/Bt08"><i>BT8</i>Tìm kiếm trực tiếp</a>
+            <a class="@Act("/admin/bt12") t12" href="/Admin/Bt12"><i>BT12</i>CSDL, LINQ &amp; XSLT</a>
+            <h6>Lược đồ XSD</h6>
+            <a class="@Act("/admin/xsd")" href="/Admin/Xsd">Kiểm tra hợp lệ (XSD)</a>
+            <h6>Hệ thống</h6>
+            <a class="@Act("/admin/cauhinh")" href="/Admin/CauHinh">Cấu hình kết nối</a>
+            <a href="/">← Về trang bán vé</a>
+        </nav>
+        <form method="post" asp-page="/Admin/DangXuat" class="adm-logout"><span>👤 @(User.Identity != null && User.Identity.IsAuthenticated ? User.Identity.Name : "admin")</span><button type="submit">Đăng xuất</button></form>
+        <div class="adm-foot">@AppInfo.Student<br />@AppInfo.StudentId · @AppInfo.ClassName</div>
+    </aside>
+    <div class="adm-main">
+        <div class="adm-head @tone">
+            <div>
+                <h1>@if (chip.Length > 0) { <span class="chip">@chip</span> }@title</h1>
+                @if (sub.Length > 0) { <p>@sub</p> }
+            </div>
+            <a class="src-badge @(sql ? "ok" : "warn")" href="/Admin/CauHinh" title="@Repo.SqlMessage">
+                <span class="dot"></span> Dữ liệu website: @Repo.ModeText
+            </a>
+        </div>
+        <div class="adm-body">@RenderBody()</div>
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

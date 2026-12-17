@@ -1,0 +1,35 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt09Model
+@{
+    ViewData["Title"] = "Bài 9 · MySQL → XML";
+    ViewData["Sub"] = "Đọc dữ liệu từ cơ sở dữ liệu MySQL rồi ghi thành file XML.";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="alert @(Model.MyOk ? "info" : "warn")">@Model.MyInfo</div>
+<div class="cols even">
+    <div class="card">
+        <h3 style="margin-top:0">1. Tạo CSDL mẫu trên MySQL</h3>
+        <form method="post" asp-page-handler="TaoCsdl"><button class="btn btn-soft" type="submit" disabled="@(!Model.MyOk)" data-confirm="Tạo lại CSDL '@AppConfig.MySqlDatabase' trên MySQL? Dữ liệu cũ của CSDL này (nếu có) sẽ bị xóa.">Tạo CSDL mẫu MySQL</button></form>
+        <h3>2. Xuất ra XML</h3>
+        <form method="post" asp-page-handler="Xuat" class="form-grid" style="grid-template-columns:1fr">
+            <label class="f">Bảng cần xuất
+                <select class="inp" name="bang">
+                    @foreach (var d in Schema.All) { <option value="@d.Name" selected="@(Model.Table == d.Name)">@d.Name — @d.Caption</option> }
+                    <option value="*" selected="@(Model.Table == "*")">Tất cả các bảng</option>
+                </select></label>
+            <div><button class="btn btn-primary" type="submit" disabled="@(!Model.MyOk)">Xuất ra XML</button></div>
+        </form>
+        @if (Model.Counts.Count > 0)
+        {
+            <div class="table-wrap mt3"><table class="table"><thead><tr><th>Bảng</th><th class="num">Số dòng trong MySQL</th></tr></thead><tbody>
+                @foreach (var c in Model.Counts) { <tr><td>@c.Ten</td><td class="num">@(c.SoDong < 0 ? "—" : c.SoDong.ToString())</td></tr> }
+            </tbody></table></div>
+        }
+        @if (Model.SavedFile.Length > 0) { <p class="mt3"><a class="btn btn-soft" href="/Admin/Tai?f=@Model.SavedFile&xem=true" target="_blank">Xem file</a> <a class="btn btn-ghost" href="/Admin/Tai?f=@Model.SavedFile">Tải về</a></p> }
+    </div>
+    <div class="card">
+        <h3 style="margin-top:0">Nội dung XML</h3>
+        @if (Model.Preview.Length > 0) { <pre class="codebox">@Model.Preview</pre> }
+        else { <p class="muted">Chưa có kết quả.</p> }
+    </div>
+</div>

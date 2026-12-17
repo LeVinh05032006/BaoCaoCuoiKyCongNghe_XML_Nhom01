@@ -1,0 +1,30 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt07Model
+@{
+    ViewData["Title"] = "Bài 7 · Chuyển XML sang HTML bằng XSLT";
+    ViewData["Sub"] = "Chọn dữ liệu, cột sắp xếp và chiều sắp xếp (truyền vào XSLT dưới dạng tham số), rồi xem trang HTML sinh ra.";
+    var cur = SongXanhFerry.Pages.Admin.Bt07Model.Bangs.First(x => x.Ma == Model.Bang);
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="card">
+    <form method="get" class="toolbar" id="f7">
+        <label>Dữ liệu
+            <select class="inp" name="bang" onchange="document.getElementById('sortsel').remove();this.form.submit()">
+                @foreach (var b in SongXanhFerry.Pages.Admin.Bt07Model.Bangs) { <option value="@b.Ma" selected="@(Model.Bang == b.Ma)">@b.Ten</option> }
+            </select></label>
+        <label>Sắp xếp theo
+            <select class="inp" name="sortBy" id="sortsel">@foreach (var c in cur.Def.Cols) { <option value="@c.Name" selected="@(Model.SortBy == c.Name)">@c.Caption</option> }</select></label>
+        <label>Chiều
+            <select class="inp" name="order"><option value="ascending" selected="@(Model.Order == "ascending")">Tăng dần</option><option value="descending" selected="@(Model.Order == "descending")">Giảm dần</option></select></label>
+        <button class="btn btn-primary" type="submit" name="go" value="1">Chuyển sang HTML</button>
+        <button class="btn btn-soft" type="submit" name="save" value="true">Lưu file HTML</button>
+        @if (Model.FileName.Length > 0) { <a class="btn btn-ghost" href="/Admin/Tai?f=@Model.FileName&xem=true" target="_blank">Mở file</a> }
+    </form>
+</div>
+<div class="cols mt3" style="grid-template-columns:1fr">
+    <div class="card">
+        <h3 style="margin-top:0">Kết quả HTML</h3>
+        @if (Model.Html.Length > 0) { <iframe style="width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff" srcdoc="@Model.Html" title="Kết quả XSLT"></iframe> }
+        else { <p class="muted">Bấm “Chuyển sang HTML” để xem kết quả.</p> }
+    </div>
+</div>

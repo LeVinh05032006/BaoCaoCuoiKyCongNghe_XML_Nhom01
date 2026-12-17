@@ -1,0 +1,79 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt01Model
+@{
+    ViewData["Title"] = "Bài 1 · Quản lý tuyến tàu bằng XmlDocument";
+    ViewData["Sub"] = "Đọc – thêm – sửa – xóa các nút <Tuyen> trong Tuyen.xml bằng XmlDocument (DOM), tìm kiếm bằng XPath.";
+    bool ed = Model.Editing;
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="cols">
+    <div>
+        <div class="card">
+            <div class="toolbar">
+                <form method="get" class="toolbar" style="flex:1">
+                    <input class="inp" name="q" value="@Model.Q" placeholder="Tìm tuyến (không cần gõ dấu)" style="flex:1;min-width:200px" />
+                    <button class="btn btn-primary" type="submit">Tìm</button>
+                    @if (Model.Q.Length > 0) { <a class="btn btn-ghost" href="/Admin/Bt01">Bỏ lọc</a> }
+                </form>
+                <form method="post" asp-page-handler="Sync"><button class="btn btn-soft" type="submit" data-confirm="Ghi toàn bộ bảng Tuyen từ file XML lên SQL Server?">Đồng bộ lên SQL Server</button></form>
+            </div>
+            <div class="table-wrap mt3">
+                <table class="table">
+                    <thead><tr><th>Mã</th><th>Tên tuyến</th><th>Bến đi → đến</th><th class="num">Km</th><th class="num">Phút</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var r in Model.Rows)
+                    {
+                        <tr class="@(ed && Model.Form["MaTuyen"] == r["MaTuyen"] ? "sel" : "")">
+                            <td><b>@r["MaTuyen"]</b></td><td>@r["TenTuyen"]</td><td>@r["MaBenDi"] → @r["MaBenDen"]</td>
+                            <td class="num">@r["KhoangCach"]</td><td class="num">@r["ThoiGian"]</td>
+                            <td style="white-space:nowrap">
+                                <a class="btn btn-sm btn-ghost" href="/Admin/Bt01?edit=@r["MaTuyen"]">Sửa</a>
+                                <form method="post" asp-page-handler="Delete" style="display:inline"><input type="hidden" name="ma" value="@r["MaTuyen"]" /><button class="btn btn-sm btn-ghost" type="submit" data-confirm="Xóa tuyến @r["MaTuyen"]?">Xóa</button></form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">@Model.Rows.Count tuyến.</p>
+        </div>
+
+        <div class="card mt3">
+            <h3 style="margin-top:0">Tìm bằng XPath</h3>
+            <form method="get" class="toolbar">
+                <input class="inp" name="xp" value="@Model.XPathExpr" placeholder="/DanhSachTuyen/Tuyen[KhoangCach &gt; 20]/TenTuyen" style="flex:1;min-width:260px;font-family:Consolas,monospace" />
+                <button class="btn btn-primary" type="submit">Chạy XPath</button>
+            </form>
+            <p class="hint">Ví dụ: <code>//Tuyen[MaBenDi='BN01']</code> · <code>//Tuyen[ThoiGian &lt; 30]/TenTuyen</code> · <code>count(//Tuyen)</code></p>
+            @if (Model.XPathOut.Length > 0) { <pre class="codebox wrap">@Model.XPathOut</pre> }
+        </div>
+        <div class="card mt3">
+            <h3 style="margin-top:0">Cây DOM đã nạp</h3>
+            <pre class="codebox">@Model.Tree</pre>
+        </div>
+    </div>
+
+    <div class="card sticky">
+        <h3 style="margin-top:0">@(ed ? "Sửa tuyến " + Model.Form["MaTuyen"] : "Thêm tuyến mới")</h3>
+        <form method="post" asp-page-handler="Save" class="form-grid" style="grid-template-columns:1fr">
+            <input type="hidden" name="mode" value="@(ed ? "edit" : "new")" />
+            <label class="f">Mã tuyến
+                @if (ed) { <input class="inp" name="MaTuyen" value="@Model.Form["MaTuyen"]" readonly /> }
+                else { <input class="inp" name="MaTuyen" value="" placeholder="Để trống → tự tạo @Model.NextCode" maxlength="10" /> }
+            </label>
+            <label class="f">Tên tuyến <span class="req">*</span><input class="inp" name="TenTuyen" value="@Model.Form["TenTuyen"]" required maxlength="100" /></label>
+            <label class="f">Bến đi
+                <select class="inp" name="MaBenDi">@foreach (var b in Model.Bens) { <option value="@b.Ma" selected="@(Model.Form["MaBenDi"] == b.Ma)">@b.Ma · @b.Ten</option> }</select></label>
+            <label class="f">Bến đến
+                <select class="inp" name="MaBenDen">@foreach (var b in Model.Bens) { <option value="@b.Ma" selected="@(Model.Form["MaBenDen"] == b.Ma)">@b.Ma · @b.Ten</option> }</select></label>
+            <label class="f">Khoảng cách (km)<input class="inp" type="number" min="1" name="KhoangCach" value="@Model.Form["KhoangCach"]" required /></label>
+            <label class="f">Thời gian chạy (phút)<input class="inp" type="number" min="1" name="ThoiGian" value="@Model.Form["ThoiGian"]" required /></label>
+            <label class="f">Mô tả<textarea class="inp" name="MoTa" rows="3" maxlength="300">@Model.Form["MoTa"]</textarea></label>
+            <div class="toolbar">
+                <button class="btn btn-primary" type="submit">@(ed ? "Lưu thay đổi" : "Thêm tuyến")</button>
+                @if (ed) { <a class="btn btn-ghost" href="/Admin/Bt01">Hủy sửa</a> }
+            </div>
+        </form>
+        <p class="hint">Mã tuyến có dạng TU001. Không cho trùng mã, trùng cặp bến, bến đi trùng bến đến; không xóa được tuyến đang có chuyến tàu.</p>
+    </div>
+</div>

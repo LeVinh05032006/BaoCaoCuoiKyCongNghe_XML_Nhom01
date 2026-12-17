@@ -1,0 +1,24 @@
+@model SearchFormVm
+<form method="get" action="/Tim" class="search-form" data-routes="@Model.RoutesJson">
+    <div class="search-grid">
+        <label class="fld"><span>Nơi đi</span>
+            <div class="box"><svg class="ic"><use href="#i-pin" /></svg>
+                <select name="di" id="sf-di">
+                    @foreach (BenOpt b in Model.Origins) { <option value="@b.Id" selected="@(b.Id == Model.Di)">@b.Name</option> }
+                </select></div></label>
+        <label class="fld"><span>Nơi đến</span>
+            <div class="box"><svg class="ic"><use href="#i-anchor" /></svg>
+                <select name="den" id="sf-den" data-selected="@Model.Den">
+                    @foreach (BenOpt b in (Model.Dests.ContainsKey(Model.Di) ? Model.Dests[Model.Di] : new List<BenOpt>())) { <option value="@b.Id" selected="@(b.Id == Model.Den)">@b.Name</option> }
+                </select></div></label>
+        <label class="fld"><span>Ngày đi</span>
+            <div class="box"><svg class="ic"><use href="#i-calendar" /></svg>
+                <input type="date" name="ngay" value="@Model.Ngay" min="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div></label>
+        <label class="fld"><span>Số khách</span>
+            <div class="box"><svg class="ic"><use href="#i-users" /></svg>
+                <select name="sl">
+                    @for (int i = 1; i <= AppInfo.MaxSeats; i++) { <option value="@i" selected="@(i == Model.Sl)">@i khách</option> }
+                </select></div></label>
+        <button class="btn btn-cta btn-lg" type="submit"><svg class="ic"><use href="#i-search" /></svg>Tìm chuyến</button>
+    </div>
+</form>

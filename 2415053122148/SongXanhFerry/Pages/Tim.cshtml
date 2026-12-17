@@ -1,0 +1,85 @@
+@page
+@model TimModel
+@{
+    ViewData["Title"] = Model.Valid ? Model.TenDi + " → " + Model.TenDen : "Tìm chuyến tàu";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Kết quả tìm chuyến</div>
+        <h1>@(Model.Valid ? Model.TenDi + " → " + Model.TenDen : "Tìm chuyến tàu")</h1>
+        <p>@(Model.Valid ? Thu(Model.Ngay) + ", " + Model.Ngay.ToString("dd/MM/yyyy") + " · " + Model.Sl + " khách" : "Chọn tuyến và ngày đi để xem các chuyến còn chỗ.")</p>
+    </div>
+</section>
+@functions { static string Thu(DateTime d) { return TimModel.Thu(d); } }
+
+<div class="container lift">
+    <div class="searchbox" style="margin-top:0">
+        <partial name="_SearchForm" model="Model.Form" />
+    </div>
+
+    <div class="mt3">
+    @if (Model.Error.Length > 0)
+    {
+        <div class="alert warn">@Model.Error</div>
+    }
+    else
+    {
+        @if (Model.Note.Length > 0) { <div class="alert info">@Model.Note</div> }
+        <div class="datestrip">
+            @foreach (DayChip c in Model.Strip)
+            {
+                <a class="@(c.On ? "on" : "")" href="/Tim?di=@Model.Form.Di&amp;den=@Model.Form.Den&amp;ngay=@c.Date.ToString("yyyy-MM-dd")&amp;sl=@Model.Sl">
+                    <small>@Thu(c.Date)</small><b>@c.Date.ToString("dd/MM")</b><small>@(c.Count > 0 ? c.Count + " chuyến" : "hết lịch")</small>
+                </a>
+            }
+        </div>
+
+        @if (Model.Trips.Count == 0)
+        {
+            <div class="empty">
+                <svg class="ic"><use href="#i-ship" /></svg>
+                <h3 class="mt1">Hiện chưa có chuyến tàu đăng ký khai thác trong ngày bạn chọn</h3>
+                <p class="muted">Vui lòng chọn ngày khác hoặc liên hệ tổng đài <b>@AppInfo.Hotline</b> để được hỗ trợ.</p>
+                @if (Model.NextDates.Count > 0)
+                {
+                    <div class="chips">
+                        @foreach (DateTime d in Model.NextDates)
+                        {
+                            <a href="/Tim?di=@Model.Form.Di&amp;den=@Model.Form.Den&amp;ngay=@d.ToString("yyyy-MM-dd")&amp;sl=@Model.Sl">@Thu(d), @d.ToString("dd/MM")</a>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="muted">Tìm thấy <b>@Model.Trips.Count</b> chuyến · giá hiển thị là giá vé người lớn hạng thường.</p>
+            @foreach (TripInfo t in Model.Trips)
+            {
+                bool off = !t.CanBook || t.Free < Model.Sl;
+                <div class="trip @(off ? "off" : "")">
+                    <div class="ship">
+                        <div class="ico"><svg class="ic"><use href="#i-ship" /></svg></div>
+                        <div><b>@t.TenTau</b><small>@t.LoaiTau · @t.MaChuyen</small></div>
+                    </div>
+                    <div class="when">
+                        <div class="t">@t.Gio<small>@t.TenBenDi</small></div>
+                        <div class="line">@t.ThoiGian phút · @t.KhoangCach km</div>
+                        <div class="t">@t.Arrive.ToString("HH:mm")<small>@t.TenBenDen</small></div>
+                    </div>
+                    <div class="price"><b>@Val.Money(t.Gia)</b><small>@(t.Status == "Mở bán" ? "Còn " + t.Free + " ghế trống" : "")</small></div>
+                    <div class="act">
+                        @if (t.Status == "Mở bán" && t.Free >= Model.Sl)
+                        {
+                            <a class="btn btn-cta" href="/ChonGhe?ma=@t.MaChuyen&amp;sl=@Model.Sl">Chọn chỗ <svg class="ic"><use href="#i-arrow" /></svg></a>
+                        }
+                        else if (t.Status == "Mở bán") { <span class="badge warn">Chỉ còn @t.Free ghế</span> }
+                        else { <span class="badge @(t.Status == "Hết chỗ" ? "bad" : "warn")">@t.Status</span> }
+                    </div>
+                </div>
+            }
+        }
+    }
+    </div>
+</div>
+<div style="height:60px"></div>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachKhachHang>
+  <KhachHang>
+    <MaKH>KH101</MaKH>
+    <HoTen>Lê Thị Hoa</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1992-04-18</NgaySinh>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <Email>hoa.le@example.com</Email>
+    <CCCD>051301234567</CCCD>
+    <DiemTichLuy>0</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH102</MaKH>
+    <HoTen>Trần Quang Huy</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1988-11-02</NgaySinh>
+    <SoDienThoai>0935987654</SoDienThoai>
+    <Email>huy.tran@example.com</Email>
+    <CCCD>051302345678</CCCD>
+    <DiemTichLuy>20</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH103</MaKH>
+    <HoTen>Phạm Mai Anh</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>2001-07-25</NgaySinh>
+    <SoDienThoai>0977111222</SoDienThoai>
+    <Email>anh.pham@example.com</Email>
+    <CCCD></CCCD>
+    <DiemTichLuy>5</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH003</MaKH>
+    <HoTen>Lê Minh Châu</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1975-03-23</NgaySinh>
+    <SoDienThoai>0988000333</SoDienThoai>
+    <Email>chau.le@example.com</Email>
+    <CCCD>051200027158</CCCD>
+    <DiemTichLuy>150</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH104</MaKH>
+    <HoTen></HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1990-01-01</NgaySinh>
+    <SoDienThoai>12345</SoDienThoai>
+    <Email>loi@example.com</Email>
+    <CCCD></CCCD>
+    <DiemTichLuy>0</DiemTichLuy>
+  </KhachHang>
+</DanhSachKhachHang>

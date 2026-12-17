@@ -1,0 +1,34 @@
+HUONG DAN CHAY DUNG CHUNG TRONG MANG LAN (nhieu may cung vao 1 he thong)
+
+Y tuong: chi chay website tren 1 MAY CHU. Cac may khac (cung Wi-Fi / mang LAN) chi can
+mo trinh duyet va go dia chi IP cua may chu. Du lieu nam tren may chu nen moi may thay cung
+mot du lieu (dat ghe o may nay, may kia thay ghe do da co nguoi dat).
+
+CACH 1 (de nhat) - chay file ChayLAN.bat
+  1. Chuot phai ChayLAN.bat -> Run as administrator (de tu mo cong tren Windows Firewall).
+  2. Cua so hien ra danh sach dia chi, vi du:  http://192.168.1.10:5084
+  3. Gui dia chi do cho cac may khac. Khu quan tri: them /Admin (can dang nhap admin / Admin@2026).
+
+CACH 2 - go lenh (PowerShell), trong thu muc SongXanhFerry:
+  $env:ASPNETCORE_ENVIRONMENT = "Development"
+  dotnet run --no-launch-profile --urls "http://0.0.0.0:5084"
+  (0.0.0.0 = nhan ket noi tu moi may trong mang; doi 5084 thanh cong khac neu can)
+
+CACH 3 - Visual Studio: chon profile "SongXanhFerry-LAN" o thanh cong cu roi bam F5.
+
+XEM DIA CHI IP MAY CHU: mo Quan tri > Trang tong quan (the "Dung chung trong mang LAN"),
+hoac go ipconfig trong CMD va xem dong "IPv4 Address".
+
+NEU MAY KHAC KHONG VAO DUOC
+  - Hai may phai cung mot mang Wi-Fi/LAN (khong dung mang khach co bat "AP isolation").
+  - Mo cong tuong lua (chay PowerShell/CMD bang quyen Administrator):
+      netsh advfirewall firewall add rule name="SongXanhFerry LAN" dir=in action=allow protocol=TCP localport=5084 profile=private,domain
+    Neu Wi-Fi dang la "Public network": vao Settings > Network & internet > Wi-Fi > chon "Private network".
+  - Giu cua so chay website mo; tat cua so la ca he thong dung.
+  - Dia chi phai co "http://" (khong phai https) va co ":5084".
+  - Sau khi xong, go quy tac bang DongCongLAN.bat (Run as administrator).
+
+LUU Y
+  - Chi 1 may (may chu) can cai .NET 8 va SQL Server/MySQL. Cac may khac chi can trinh duyet.
+  - Khu quan tri co dang nhap; doi mat khau mac dinh neu dung o noi cong cong.
+  - Nhieu nguoi dat cung 1 ghe cung luc: he thong chi cho 1 nguoi, nguoi con lai nhan thong bao chon ghe khac.

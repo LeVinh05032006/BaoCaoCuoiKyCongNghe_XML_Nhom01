@@ -1,0 +1,64 @@
+@page
+@model SongXanhFerry.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Trang tổng quan";
+    ViewData["Sub"] = "Tình hình bán vé và khai thác tuyến. Các bài tập BT1 → BT12 nằm ở menu bên trái.";
+    long max = Model.TheoTuyen.Count == 0 ? 1 : Math.Max(1, Model.TheoTuyen.Max(x => x.Tien));
+}
+<partial name="_AdminMsg" model="Model" />
+@if (Model.Loi.Length > 0) { <div class="alert err">Không đọc được dữ liệu: @Model.Loi</div> }
+@if (Model.LanUrls.Count > 0)
+{
+    <div class="card lan">
+        <h3 style="margin-top:0">Dùng chung trong mạng LAN</h3>
+        <p class="hint">Các máy khác cùng mạng Wi-Fi/LAN mở trình duyệt và nhập một trong các địa chỉ dưới đây để dùng chung hệ thống với máy này (dữ liệu nằm trên máy chủ nên mọi máy thấy cùng một dữ liệu).</p>
+        <ul class="lanlist">
+            @foreach (string u in Model.LanUrls)
+            {
+                <li><code>@u</code> <span class="muted">· khu quản trị: <code>@u/Admin</code></span></li>
+            }
+        </ul>
+        @if (Model.Local)
+        {
+            <p class="hint">Nếu máy khác không vào được: chạy bằng <code>ChayLAN.bat</code> (hoặc <code>dotnet run --urls "http://0.0.0.0:@Model.Port"</code>) và cho phép cổng @Model.Port qua Windows Firewall.</p>
+        }
+    </div>
+}
+<div class="kpis">
+    <div class="kpi" style="--c:#1E8CFF"><small>Tuyến khai thác</small><b>@Model.Tuyen</b></div>
+    <div class="kpi" style="--c:#3FB5FF"><small>Tàu hoạt động</small><b>@Model.TauHD</b></div>
+    <div class="kpi" style="--c:#7C5CFF"><small>Chuyến hôm nay</small><b>@Model.ChuyenHomNay</b></div>
+    <div class="kpi" style="--c:#22B573"><small>Vé đã thanh toán</small><b>@Model.VeDaBan</b></div>
+    <div class="kpi" style="--c:#FFB547"><small>Doanh thu</small><b>@Val.Money(Model.DoanhThu)</b></div>
+</div>
+<div class="cols">
+    <div class="card">
+        <h3 style="margin-top:0">Doanh thu theo tuyến</h3>
+        <div class="bars">
+            @foreach (var x in Model.TheoTuyen)
+            {
+                <div class="bar"><span>@x.Ten</span><div class="tr"><i style="width:@(x.Tien * 100 / max)%"></i></div><span class="v">@Val.Money(x.Tien)</span></div>
+            }
+        </div>
+        @if (Model.VeChuaTT > 0) { <p class="hint">Còn @Model.VeChuaTT vé đã đặt nhưng chưa thanh toán (không tính vào doanh thu).</p> }
+    </div>
+    <div class="card">
+        <h3 style="margin-top:0">Chuyến sắp khởi hành</h3>
+        <div class="table-wrap"><table class="table">
+            <thead><tr><th>Giờ</th><th>Tuyến</th><th class="num">Chỗ</th></tr></thead>
+            <tbody>
+            @foreach (var t in Model.SapChay)
+            {
+                <tr><td>@t.Depart.ToString("dd/MM HH:mm")</td><td>@t.TenTuyen<br /><small class="muted">@t.TenTau</small></td><td class="num">@t.Free/@t.Capacity</td></tr>
+            }
+            </tbody></table></div>
+    </div>
+</div>
+<h3>Lối tắt</h3>
+<div class="shortcuts">
+    <a href="/Admin/Bt01"><b>BT1 · Tuyến tàu</b><span>Thêm/sửa/xóa bằng XmlDocument</span></a>
+    <a href="/Admin/Bt05"><b>BT5 · Chuyến tàu</b><span>XDocument, sinh lịch chạy</span></a>
+    <a href="/Admin/Bt06"><b>BT6 · LINQ to XML</b><span>10 truy vấn có mã nguồn</span></a>
+    <a href="/Admin/Xsd"><b>XSD · Kiểm tra hợp lệ</b><span>Lược đồ cho 6 file XML</span></a>
+    <a href="/Admin/Bt12"><b>BT12 · Báo cáo</b><span>Tạo CSDL, LINQ, XSLT</span></a>
+</div>

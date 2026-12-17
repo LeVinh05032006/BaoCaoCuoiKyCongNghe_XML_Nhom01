@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/KhachHang.xml (Khách hàng) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachKhachHang">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="KhachHang" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaKH" type="MaKHType"/>
+              <xs:element name="HoTen" type="HoTenType"/>
+              <xs:element name="GioiTinh" type="GioiTinhType"/>
+              <xs:element name="NgaySinh" type="NgaySinhType"/>
+              <xs:element name="SoDienThoai" type="SoDienThoaiType"/>
+              <xs:element name="Email" type="EmailType"/>
+              <xs:element name="CCCD" type="CCCDType"/>
+              <xs:element name="DiemTichLuy" type="DiemTichLuyType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaKH">
+        <xs:selector xpath="KhachHang"/>
+        <xs:field xpath="MaKH"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="EmptyString">
+    <xs:restriction base="xs:string"><xs:maxLength value="0"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaKHType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="KH\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="HoTenType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GioiTinhType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Nam"/>
+      <xs:enumeration value="Nữ"/>
+      <xs:enumeration value="Khác"/>
+      <xs:enumeration value=""/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NgaySinhType">
+    <xs:union memberTypes="xs:date EmptyString"/>
+  </xs:simpleType>
+  <xs:simpleType name="SoDienThoaiType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0\d{9}|"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+|"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CCCDType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{9}|\d{12}|"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DiemTichLuyType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

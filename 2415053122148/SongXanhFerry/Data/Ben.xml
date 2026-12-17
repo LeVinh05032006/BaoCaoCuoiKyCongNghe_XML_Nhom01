@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachBen>
+  <Ben>
+    <MaBen>BN01</MaBen>
+    <TenBen>Cảng Sa Kỳ</TenBen>
+    <DiaChi>Khu cảng Sa Kỳ, Bình Sơn</DiaChi>
+    <TinhThanh>Quảng Ngãi</TinhThanh>
+    <DienThoai>1900 6868</DienThoai>
+  </Ben>
+  <Ben>
+    <MaBen>BN02</MaBen>
+    <TenBen>Cảng Lý Sơn</TenBen>
+    <DiaChi>Cảng Lý Sơn, đảo Lý Sơn</DiaChi>
+    <TinhThanh>Quảng Ngãi</TinhThanh>
+    <DienThoai>1900 6868</DienThoai>
+  </Ben>
+  <Ben>
+    <MaBen>BN03</MaBen>
+    <TenBen>Bến Đảo Bé</TenBen>
+    <DiaChi>Đảo Bé (An Bình), Lý Sơn</DiaChi>
+    <TinhThanh>Quảng Ngãi</TinhThanh>
+    <DienThoai>1900 6868</DienThoai>
+  </Ben>
+  <Ben>
+    <MaBen>BN04</MaBen>
+    <TenBen>Cảng Cửa Đại</TenBen>
+    <DiaChi>Cảng Cửa Đại, Hội An</DiaChi>
+    <TinhThanh>Đà Nẵng</TinhThanh>
+    <DienThoai>1900 6868</DienThoai>
+  </Ben>
+  <Ben>
+    <MaBen>BN05</MaBen>
+    <TenBen>Bến Cù Lao Chàm</TenBen>
+    <DiaChi>Bãi Làng, Cù Lao Chàm</DiaChi>
+    <TinhThanh>Đà Nẵng</TinhThanh>
+    <DienThoai>1900 6868</DienThoai>
+  </Ben>
+</DanhSachBen>

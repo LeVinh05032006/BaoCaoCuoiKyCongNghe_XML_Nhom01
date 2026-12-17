@@ -1,0 +1,63 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt12Model
+@{
+    ViewData["Title"] = "Bài 12 · Tạo CSDL, truy vấn LINQ to XML và XSLT";
+    ViewData["Sub"] = "Câu 1: tạo cơ sở dữ liệu và dữ liệu mẫu · Câu 2: xuất báo cáo doanh thu bằng LINQ to XML · Câu 3: chuyển báo cáo sang HTML bằng XSLT.";
+}
+<partial name="_AdminMsg" model="Model" />
+<div id="t12">
+    <div class="tabs">
+        <button type="button" data-pane="p1" class="@(Model.Tab == 1 ? "on" : "")">Câu 1 · Tạo CSDL</button>
+        <button type="button" data-pane="p2" class="@(Model.Tab == 2 ? "on" : "")">Câu 2 · LINQ to XML</button>
+        <button type="button" data-pane="p3" class="@(Model.Tab == 3 ? "on" : "")">Câu 3 · XSLT → HTML</button>
+    </div>
+
+    <div class="pane @(Model.Tab == 1 ? "on" : "")" id="p1">
+        <div class="cols even">
+            <div class="card">
+                <h3 style="margin-top:0">SQL Server</h3>
+                <div class="alert @(Model.SqlOk ? "info" : "warn")">@Model.SqlInfo</div>
+                <form method="post" asp-page-handler="TaoSql"><button class="btn btn-primary" type="submit" disabled="@(!Model.SqlOk)" data-confirm="Tạo mới CSDL @AppConfig.SqlDatabase? Nếu CSDL đã tồn tại, dữ liệu cũ sẽ bị thay thế bằng dữ liệu mẫu." data-once>Tạo CSDL SQL Server và dữ liệu mẫu</button></form>
+                @if (Model.Counts.Count > 0)
+                {
+                    <div class="table-wrap mt3"><table class="table"><thead><tr><th>Bảng</th><th class="num">Số dòng</th></tr></thead><tbody>
+                        @foreach (var c in Model.Counts) { <tr><td>@c.Ten</td><td class="num">@c.Sql</td></tr> }
+                    </tbody></table></div>
+                }
+                <h3>MySQL (dùng cho BT9, BT11)</h3>
+                <div class="alert @(Model.MyOk ? "info" : "warn")">@Model.MyInfo</div>
+                <form method="post" asp-page-handler="TaoMy"><button class="btn btn-soft" type="submit" disabled="@(!Model.MyOk)" data-confirm="Tạo mới CSDL @AppConfig.MySqlDatabase trên MySQL?" data-once>Tạo CSDL MySQL và dữ liệu mẫu</button></form>
+            </div>
+            <div class="card">
+                <h3 style="margin-top:0">Script SQL Server</h3>
+                <pre class="codebox">@Model.SqlScript</pre>
+                <h3>Script MySQL</h3>
+                <pre class="codebox" style="max-height:220px">@Model.MySqlScript</pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="pane @(Model.Tab == 2 ? "on" : "")" id="p2">
+        <div class="card">
+            <form method="post" asp-page-handler="BaoCao" class="toolbar"><button class="btn btn-primary" type="submit">Tạo báo cáo doanh thu (LINQ to XML)</button>
+                @if (Model.CoXml) { <a class="btn btn-soft" href="/Admin/Tai?f=BaoCaoDoanhThu.xml&xem=true" target="_blank">Xem file</a><a class="btn btn-ghost" href="/Admin/Tai?f=BaoCaoDoanhThu.xml">Tải về</a> }</form>
+        </div>
+        @if (Model.CoXml)
+        {
+            <div class="cols even mt3">
+                <div class="card"><h3 style="margin-top:0">Tổng hợp theo tuyến</h3><partial name="_Grid" model="Model.Tong" /></div>
+                <div class="card"><h3 style="margin-top:0">BaoCaoDoanhThu.xml</h3><pre class="codebox">@Model.XmlText</pre></div>
+            </div>
+        }
+        else { <p class="muted mt3">Chưa có báo cáo. Bấm nút phía trên để tạo.</p> }
+    </div>
+
+    <div class="pane @(Model.Tab == 3 ? "on" : "")" id="p3">
+        <div class="card">
+            <form method="post" asp-page-handler="Html" class="toolbar"><button class="btn btn-primary" type="submit">Chuyển báo cáo sang HTML (XSLT)</button>
+                @if (Model.CoHtml) { <a class="btn btn-soft" href="/Admin/Tai?f=BaoCaoDoanhThu.html&xem=true" target="_blank">Mở trang HTML</a><a class="btn btn-ghost" href="/Admin/Tai?f=BaoCaoDoanhThu.html">Tải về</a> }</form>
+            @if (Model.CoHtml) { <iframe class="mt3" style="width:100%;height:600px;border:1px solid var(--line);border-radius:12px;background:#fff" srcdoc="@Model.Html" title="Báo cáo HTML"></iframe> }
+            else { <p class="muted mt3">Chưa có kết quả. Cần làm Câu 2 trước, sau đó bấm nút phía trên.</p> }
+        </div>
+    </div>
+</div>

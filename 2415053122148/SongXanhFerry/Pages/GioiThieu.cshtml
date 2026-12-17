@@ -1,0 +1,41 @@
+@page
+@{
+    ViewData["Title"] = "Giới thiệu";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Giới thiệu</div>
+        <h1>Giới thiệu &amp; quy định vận chuyển</h1>
+        <p>@AppInfo.AppName</p>
+    </div>
+</section>
+<div class="container lift">
+    <div class="grid g2">
+        <div class="card">
+            <h3 class="t">Về @AppInfo.Brand</h3>
+            <p>@AppInfo.Brand là dịch vụ vận tải hành khách đường thủy nội địa nối đất liền với các đảo Lý Sơn, Đảo Bé và Cù Lao Chàm. Hệ thống cho phép tra cứu lịch chạy, chọn ghế trên sơ đồ tàu, đặt vé, thanh toán và hủy vé hoàn toàn trực tuyến.</p>
+            <p class="mb0">Phía quản trị, hệ thống quản lý tuyến, bến, tàu, chuyến, khách hàng và vé, đồng thời xử lý dữ liệu XML giữa SQL Server và MySQL (xem mục <a href="/Admin">Quản trị</a>).</p>
+        </div>
+        <div class="card">
+            <h3 class="t">Quy định khi đi tàu</h3>
+            <ul class="steps">
+                <li><span>Có mặt tại cảng trước giờ tàu chạy ít nhất <b>30 phút</b> để làm thủ tục. Vé đóng bán trước giờ chạy @AppInfo.CloseMinutes phút.</span></li>
+                <li><span>Mang theo <b>CCCD/giấy tờ tùy thân</b>; trẻ em mang theo giấy khai sinh hoặc sổ hộ khẩu.</span></li>
+                <li><span>Hành lý ký gửi miễn phí tối đa <b>20 kg</b> mỗi hành khách; không mang hàng cấm, chất dễ cháy nổ.</span></li>
+                <li><span>Luôn mặc <b>áo phao</b> khi tàu đang di chuyển và làm theo hướng dẫn của thuyền viên.</span></li>
+                <li><span>Chuyến có thể <b>tạm dừng</b> khi biển động, hệ thống sẽ cập nhật trạng thái và hỗ trợ đổi vé.</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3 class="t">Hủy vé &amp; đổi vé</h3>
+            <p>Khách có thể tự hủy vé trên trang <a href="/TraCuu">Tra cứu vé</a> trước giờ khởi hành ít nhất <b>@(AppInfo.CancelMinutes / 60) giờ</b>. Ghế được trả lại ngay cho khách khác đặt.</p>
+            <p class="mb0">Vé đặt giữ chỗ (chưa thanh toán) phải được thanh toán tại quầy trước giờ tàu chạy.</p>
+        </div>
+        <div class="card">
+            <h3 class="t">Giờ làm việc</h3>
+            <p>Tổng đài <b>@AppInfo.Hotline</b> hoạt động từ 05:30 đến 21:00 mỗi ngày, kể cả ngày lễ.</p>
+            <p class="mb0">Quầy vé tại các cảng mở cửa trước chuyến đầu tiên 60 phút.</p>
+        </div>
+    </div>
+</div>
+<div style="height:60px"></div>

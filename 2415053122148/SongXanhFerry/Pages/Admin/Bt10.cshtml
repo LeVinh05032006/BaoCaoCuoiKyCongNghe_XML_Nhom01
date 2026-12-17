@@ -1,0 +1,49 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt10Model
+@{
+    ViewData["Title"] = "Bài 10 · Đọc file XML và lưu vào CSDL";
+    ViewData["Sub"] = "Chọn hoặc tải lên file XML, xem trước và kiểm tra từng dòng, rồi lưu vào bảng tương ứng trong SQL Server.";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="card">
+    <form method="post" enctype="multipart/form-data" asp-page-handler="Xem" class="toolbar">
+        <label>Nguồn dữ liệu
+            <select class="inp" name="nguon" style="min-width:320px">
+                @foreach (var s in Model.Sources) { <option value="@s.Value" selected="@(Model.Source == s.Value)">@s.Text</option> }
+            </select></label>
+        <label>hoặc tải file lên <input class="inp" type="file" name="tep" accept=".xml" /></label>
+        <button class="btn btn-primary" type="submit">Đọc &amp; kiểm tra</button>
+    </form>
+</div>
+@if (Model.CoXem)
+{
+    int bad = Model.Errors.Count(e => e.Length > 0);
+    <div class="card mt3">
+        <div class="toolbar">
+            <h3 style="margin:0">Bảng <b>@Model.Def.Name</b> — @Model.Data.Rows.Count dòng</h3>
+            <span class="badge ok">@(Model.Data.Rows.Count - bad) hợp lệ</span>
+            @if (bad > 0) { <span class="badge bad">@bad dòng lỗi</span> }
+        </div>
+        <div class="table-wrap mt3" style="max-height:420px">
+            <table class="table">
+                <thead><tr><th>#</th>@foreach (var c in Model.Def.Cols) { <th>@c.Caption</th> }<th>Kiểm tra</th></tr></thead>
+                <tbody>
+                @for (int i = 0; i < Model.Data.Rows.Count; i++)
+                {
+                    var r = Model.Data.Rows[i];
+                    <tr class="@(Model.Errors[i].Length > 0 ? "err" : "")">
+                        <td>@(i + 1)</td>@foreach (var c in Model.Def.Cols) { <td>@Val.Str(r[c.Name])</td> }
+                        <td>@if (Model.Errors[i].Length == 0) { <span class="badge ok">Hợp lệ</span> } else { <span class="badge bad">@Model.Errors[i]</span> }</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <form method="post" asp-page-handler="Luu" class="toolbar mt3">
+            <input type="hidden" name="nguon" value="@Model.Source" />
+            <label class="check"><input type="checkbox" name="capnhat" value="1" checked /> Cập nhật dòng đã có trong CSDL</label>
+            <label class="check"><input type="checkbox" name="boqua" value="1" @(bad > 0 ? "checked" : "") /> Bỏ qua các dòng lỗi, chỉ lưu dòng hợp lệ</label>
+            <button class="btn btn-primary" type="submit" data-confirm="Lưu dữ liệu vào SQL Server?" data-once>Lưu vào SQL Server</button>
+        </form>
+    </div>
+}

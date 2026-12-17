@@ -1,0 +1,37 @@
+@page
+@model SongXanhFerry.Pages.Admin.DangNhapModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập quản trị - @AppInfo.Brand</title>
+    <link rel="icon" href="~/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <div class="login-logo"><img src="~/img/logo.png" alt="@AppInfo.Brand" /></div>
+        <h1>Đăng nhập quản trị</h1>
+        <p class="sub">Khu vực dành riêng cho nhà quản trị @AppInfo.Brand.</p>
+        @if (Model.Err.Length > 0) { <div class="alert err" role="alert">@Model.Err</div> }
+        <form method="post" autocomplete="off">
+            <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+            <label>Tên đăng nhập
+                <input name="user" value="@Model.User" required autofocus autocomplete="username" placeholder="admin" />
+            </label>
+            <label>Mật khẩu
+                <span class="pw"><input id="pass" type="password" name="pass" required autocomplete="current-password" placeholder="Nhập mật khẩu" /><button type="button" id="eye" aria-label="Hiện/ẩn mật khẩu">👁</button></span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">Đăng nhập</button>
+        </form>
+        <a class="back" href="/">← Về trang bán vé</a>
+    </main>
+    <script>
+        document.getElementById('eye').onclick = function () { var p = document.getElementById('pass'); p.type = p.type === 'password' ? 'text' : 'password'; };
+    </script>
+</body>
+</html>

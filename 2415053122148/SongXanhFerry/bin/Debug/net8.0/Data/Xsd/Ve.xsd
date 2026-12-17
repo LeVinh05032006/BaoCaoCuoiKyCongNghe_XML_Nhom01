@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/Ve.xml (Vé) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachVe">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Ve" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaVe" type="MaVeType"/>
+              <xs:element name="MaChuyen" type="MaChuyenType"/>
+              <xs:element name="MaKH" type="MaKHType"/>
+              <xs:element name="SoGhe" type="SoGheType"/>
+              <xs:element name="LoaiKhach" type="LoaiKhachType"/>
+              <xs:element name="GiaBan" type="GiaBanType"/>
+              <xs:element name="NgayDat" type="xs:date"/>
+              <xs:element name="TrangThai" type="TrangThaiType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaVe">
+        <xs:selector xpath="Ve"/>
+        <xs:field xpath="MaVe"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="MaVeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="VE\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaChuyenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="CT\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaKHType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="KH\d+|"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SoGheType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]\d{1,2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="LoaiKhachType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Người lớn"/>
+      <xs:enumeration value="Trẻ em"/>
+      <xs:enumeration value="Người cao tuổi"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GiaBanType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TrangThaiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Đã thanh toán"/>
+      <xs:enumeration value="Đã đặt"/>
+      <xs:enumeration value="Đã hủy"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

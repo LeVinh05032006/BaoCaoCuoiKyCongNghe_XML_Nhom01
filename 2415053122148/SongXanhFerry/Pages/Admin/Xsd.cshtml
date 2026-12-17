@@ -1,0 +1,30 @@
+@page
+@model SongXanhFerry.Pages.Admin.XsdModel
+@{
+    ViewData["Title"] = "Kiểm tra hợp lệ bằng XSD";
+    ViewData["Sub"] = "Mỗi file XML trong thư mục Data có một lược đồ XSD trong Data/Xsd. Trang này kiểm tra từng file theo lược đồ của nó.";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="card">
+    <table class="table">
+        <tr><th>File XML</th><th>Lược đồ</th><th>Kết quả</th><th></th></tr>
+        @foreach (var r in Model.Results)
+        {
+            <tr>
+                <td>@r.XmlFile</td>
+                <td>@r.XsdFile</td>
+                <td>
+                    @if (r.Valid) { <b style="color:#0b7a50">Hợp lệ</b> }
+                    else { <b style="color:#c0262d">@r.Errors.Count lỗi</b><ul style="margin:6px 0 0 18px">@foreach (var e in r.Errors.Take(6)) { <li>@e</li> }</ul> }
+                </td>
+                <td><a href="/Admin/Xsd?xem=@r.Table">Xem XSD</a></td>
+            </tr>
+        }
+    </table>
+    <p class="hint">KhachHang_Import.xml là file mẫu của BT10 có chứa vài dòng sai cố ý (họ tên rỗng, số điện thoại sai…) nên XSD báo lỗi — đúng như mong đợi.</p>
+</div>
+@if (Model.XsdText.Length > 0)
+{
+    <h3>@Model.XsdName</h3>
+    <pre class="codebox wrap">@Model.XsdText</pre>
+}

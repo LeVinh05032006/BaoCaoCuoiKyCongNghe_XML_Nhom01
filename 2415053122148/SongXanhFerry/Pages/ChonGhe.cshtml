@@ -1,0 +1,146 @@
+@page
+@model ChonGheModel
+@{
+    ViewData["Title"] = "Chọn ghế - " + Model.Trip.TenTuyen;
+    TripInfo t = Model.Trip;
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / <a href="/Tim?di=@t.MaBenDi&amp;den=@t.MaBenDen&amp;ngay=@t.Ngay.ToString("yyyy-MM-dd")">Kết quả tìm chuyến</a> / Chọn ghế</div>
+        <h1>Chọn ghế trên @t.TenTau</h1>
+        <p>@t.TenTuyen · khởi hành @t.Gio ngày @t.Ngay.ToString("dd/MM/yyyy")</p>
+    </div>
+</section>
+
+<div class="container lift">
+    <div class="tripbar">
+        <div><div class="rt">@t.TenBenDi → @t.TenBenDen</div><div class="muted small">@t.MaChuyen · @t.LoaiTau</div></div>
+        <div class="meta">
+            <span><svg class="ic"><use href="#i-calendar" /></svg>@t.Ngay.ToString("dd/MM/yyyy")</span>
+            <span><svg class="ic"><use href="#i-clock" /></svg>@t.Gio → @t.Arrive.ToString("HH:mm") (@t.ThoiGian phút)</span>
+            <span><svg class="ic"><use href="#i-users" /></svg>Còn @(t.Capacity - Model.Taken.Count) / @t.Capacity ghế</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="right"><span class="muted small">Giá vé người lớn</span><div style="font-size:22px;font-weight:800;color:var(--coral-d)">@Val.Money(t.Gia)</div></div>
+    </div>
+
+    @if (t.Status == "Tạm dừng" || t.Status == "Đã đóng bán")
+    {
+        <div class="alert warn mt2">Chuyến này hiện <b>@t.Status.ToLower()</b> nên không thể đặt thêm vé. <a href="/Tim?di=@t.MaBenDi&amp;den=@t.MaBenDen&amp;ngay=@t.Ngay.ToString("yyyy-MM-dd")">Chọn chuyến khác</a></div>
+    }
+
+    <form method="post" id="bookform" class="book-grid mt2" novalidate>
+        <input type="hidden" name="Ma" value="@t.MaChuyen" />
+        <input type="hidden" name="Ghe" id="ghe" value="@Model.Ghe" />
+
+        <div class="card">
+            <h3 class="t" style="font-size:18px">Sơ đồ ghế</h3>
+            <p class="muted small mt0">Bấm vào ghế để chọn (tối đa @AppInfo.MaxSeats ghế). @if (t.LoaiTau == "Tàu cao tốc") { <text>Hai hàng đầu là <b>ghế VIP</b> (+20%).</text> }</p>
+            <div class="deckwrap">
+                <div class="deck">
+                    @for (int r = 0; r < t.SoHang; r++)
+                    {
+                        bool vip = Pricing.IsVip(t.LoaiTau, r);
+                        <div class="srow">
+                            <span class="rl">@((char)('A' + r))</span>
+                            @for (int c = 0; c < t.SoCot; c++)
+                            {
+                                string code = Seats.Code(r, c);
+                                bool taken = Model.Taken.Contains(code);
+                                if (c == Model.LeftCols) { <span class="aisle"></span> }
+                                <button type="button" class="seat @(vip ? "vip" : "") @(taken ? "taken" : "")" data-code="@code" data-vip="@(vip ? 1 : 0)" @(taken ? "disabled" : "") title="@code@(vip ? " (VIP)" : "")@(taken ? " - đã có người đặt" : "")">@code</button>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="legend">
+                    <span><i></i>Ghế trống</span><span><i class="v"></i>Ghế VIP</span><span><i class="s"></i>Đang chọn</span><span><i class="t"></i>Đã có người đặt</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card sticky">
+            <h3 class="t" style="font-size:18px"><svg class="ic" style="color:var(--azure)"><use href="#i-ticket" /></svg> Thông tin đặt vé</h3>
+            @if (Model.Error.Length > 0) { <div class="alert err">@Model.Error</div> }
+            <ul class="picked" id="picked"><li class="muted">Chưa chọn ghế nào.</li></ul>
+            <div class="total"><span>Tổng tiền</span><b id="total">0 đ</b></div>
+
+            <div class="form-grid">
+                <label class="f full">Họ và tên <span class="req">*</span><input class="inp" name="HoTen" value="@Model.HoTen" maxlength="100" required placeholder="Nguyễn Văn A" /></label>
+                <label class="f">Số điện thoại <span class="req">*</span><input class="inp" name="Sdt" value="@Model.Sdt" inputmode="numeric" maxlength="10" pattern="0[0-9]{9}" required placeholder="09xxxxxxxx" /></label>
+                <label class="f">CCCD (nếu có)<input class="inp" name="Cccd" value="@Model.Cccd" inputmode="numeric" maxlength="12" pattern="([0-9]{9}|[0-9]{12})" placeholder="12 số" /></label>
+                <label class="f full">Email (nhận vé điện tử)<input class="inp" type="email" name="Email" value="@Model.Email" maxlength="100" placeholder="ten@example.com" /></label>
+            </div>
+
+            <div class="pay mt2">
+                <label><input type="radio" name="Pay" value="now" @(Model.Pay != "later" ? "checked" : "") /><span><b>Thanh toán ngay</b><small>Chuyển khoản / ví điện tử (mô phỏng) - vé có hiệu lực ngay</small></span></label>
+                <label><input type="radio" name="Pay" value="later" @(Model.Pay == "later" ? "checked" : "") /><span><b>Giữ chỗ, trả tiền tại quầy</b><small>Thanh toán tại cảng trước giờ tàu chạy</small></span></label>
+            </div>
+            <button type="submit" id="btnbook" class="btn btn-cta btn-lg btn-block" disabled>Xác nhận đặt vé</button>
+            <p class="hint center">Bằng việc đặt vé, bạn đồng ý với quy định của @AppInfo.Brand.</p>
+        </div>
+    </form>
+</div>
+<div style="height:60px"></div>
+
+@section Scripts {
+<script>
+(function () {
+  var PRICES = @Html.Raw(Model.PricesJson);
+  var MAX = @AppInfo.MaxSeats;
+  var TYPES = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Schema.LoaiKhach));
+  var INIT = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Ghe ?? ""));
+  var sel = {};       // mã ghế -> loại khách
+  var order = [];
+  var btns = {};
+  document.querySelectorAll('.seat').forEach(function (b) { btns[b.getAttribute('data-code')] = b; });
+
+  function money(v) { return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đ'; }
+  function price(code, type) { return (btns[code].getAttribute('data-vip') === '1' ? PRICES.vip : PRICES.std)[type]; }
+
+  function render() {
+    var ul = document.getElementById('picked'), total = 0, parts = [];
+    ul.innerHTML = '';
+    if (order.length === 0) { ul.innerHTML = '<li class="muted">Chưa chọn ghế nào.</li>'; }
+    order.forEach(function (code) {
+      var li = document.createElement('li');
+      var type = sel[code], p = price(code, type); total += p; parts.push(code + ':' + type);
+      var no = document.createElement('div'); no.className = 'no'; no.textContent = code;
+      var s = document.createElement('select');
+      TYPES.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; if (t === type) o.selected = true; s.appendChild(o); });
+      s.addEventListener('change', function () { sel[code] = s.value; render(); });
+      var pr = document.createElement('div'); pr.className = 'pr'; pr.textContent = money(p);
+      li.appendChild(no); li.appendChild(s); li.appendChild(pr); ul.appendChild(li);
+    });
+    document.getElementById('total').textContent = money(total);
+    document.getElementById('ghe').value = parts.join('|');
+    document.getElementById('btnbook').disabled = order.length === 0;
+    Object.keys(btns).forEach(function (c) { btns[c].classList.toggle('on', sel[c] !== undefined); });
+  }
+
+  document.querySelector('.deck').addEventListener('click', function (e) {
+    var b = e.target.closest('.seat'); if (!b || b.disabled) return;
+    var code = b.getAttribute('data-code');
+    if (sel[code] !== undefined) { delete sel[code]; order = order.filter(function (x) { return x !== code; }); }
+    else {
+      if (order.length >= MAX) { alert('Mỗi lần chỉ đặt tối đa ' + MAX + ' ghế.'); return; }
+      sel[code] = 'Người lớn'; order.push(code);
+    }
+    render();
+  });
+
+  INIT.split('|').forEach(function (p) {
+    var kv = p.split(':'); if (kv[0] && btns[kv[0]] && !btns[kv[0]].disabled) { sel[kv[0]] = TYPES.indexOf(kv[1]) >= 0 ? kv[1] : 'Người lớn'; order.push(kv[0]); }
+  });
+  render();
+
+  document.getElementById('bookform').addEventListener('submit', function (e) {
+    var f = e.target;
+    if (order.length === 0) { e.preventDefault(); alert('Bạn chưa chọn ghế nào.'); return; }
+    if (!f.checkValidity()) { e.preventDefault(); f.reportValidity(); return; }
+    var btn = document.getElementById('btnbook');
+    setTimeout(function () { btn.disabled = true; btn.textContent = 'Đang xử lý...'; }, 0);
+  });
+})();
+</script>
+}

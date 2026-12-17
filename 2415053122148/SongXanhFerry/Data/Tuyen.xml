@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTuyen>
+  <Tuyen>
+    <MaTuyen>TU001</MaTuyen>
+    <TenTuyen>Sa Kỳ → Lý Sơn</TenTuyen>
+    <MaBenDi>BN01</MaBenDi>
+    <MaBenDen>BN02</MaBenDen>
+    <KhoangCach>28</KhoangCach>
+    <ThoiGian>45</ThoiGian>
+    <MoTa>Tuyến chính đưa khách ra đảo Lý Sơn bằng tàu cao tốc, tàu chạy nhiều chuyến mỗi ngày.</MoTa>
+  </Tuyen>
+  <Tuyen>
+    <MaTuyen>TU002</MaTuyen>
+    <TenTuyen>Lý Sơn → Sa Kỳ</TenTuyen>
+    <MaBenDi>BN02</MaBenDi>
+    <MaBenDen>BN01</MaBenDen>
+    <KhoangCach>28</KhoangCach>
+    <ThoiGian>45</ThoiGian>
+    <MoTa>Chiều về từ đảo Lý Sơn vào đất liền (cảng Sa Kỳ, Quảng Ngãi).</MoTa>
+  </Tuyen>
+  <Tuyen>
+    <MaTuyen>TU003</MaTuyen>
+    <TenTuyen>Lý Sơn → Đảo Bé</TenTuyen>
+    <MaBenDi>BN02</MaBenDi>
+    <MaBenDen>BN03</MaBenDen>
+    <KhoangCach>6</KhoangCach>
+    <ThoiGian>20</ThoiGian>
+    <MoTa>Cano đưa khách tham quan Đảo Bé, nơi có bãi biển hoang sơ và làng chài nhỏ.</MoTa>
+  </Tuyen>
+  <Tuyen>
+    <MaTuyen>TU004</MaTuyen>
+    <TenTuyen>Đảo Bé → Lý Sơn</TenTuyen>
+    <MaBenDi>BN03</MaBenDi>
+    <MaBenDen>BN02</MaBenDen>
+    <KhoangCach>6</KhoangCach>
+    <ThoiGian>20</ThoiGian>
+    <MoTa>Chiều về từ Đảo Bé về cảng Lý Sơn.</MoTa>
+  </Tuyen>
+  <Tuyen>
+    <MaTuyen>TU005</MaTuyen>
+    <TenTuyen>Cửa Đại → Cù Lao Chàm</TenTuyen>
+    <MaBenDi>BN04</MaBenDi>
+    <MaBenDen>BN05</MaBenDen>
+    <KhoangCach>18</KhoangCach>
+    <ThoiGian>25</ThoiGian>
+    <MoTa>Tàu cao tốc từ cảng Cửa Đại (Hội An) ra khu dự trữ sinh quyển Cù Lao Chàm.</MoTa>
+  </Tuyen>
+  <Tuyen>
+    <MaTuyen>TU006</MaTuyen>
+    <TenTuyen>Cù Lao Chàm → Cửa Đại</TenTuyen>
+    <MaBenDi>BN05</MaBenDi>
+    <MaBenDen>BN04</MaBenDen>
+    <KhoangCach>18</KhoangCach>
+    <ThoiGian>25</ThoiGian>
+    <MoTa>Chiều về từ Cù Lao Chàm vào cảng Cửa Đại (Hội An).</MoTa>
+  </Tuyen>
+</DanhSachTuyen>

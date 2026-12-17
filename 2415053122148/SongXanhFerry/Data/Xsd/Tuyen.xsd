@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/Tuyen.xml (Tuyến) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachTuyen">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Tuyen" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaTuyen" type="MaTuyenType"/>
+              <xs:element name="TenTuyen" type="TenTuyenType"/>
+              <xs:element name="MaBenDi" type="MaBenDiType"/>
+              <xs:element name="MaBenDen" type="MaBenDenType"/>
+              <xs:element name="KhoangCach" type="KhoangCachType"/>
+              <xs:element name="ThoiGian" type="ThoiGianType"/>
+              <xs:element name="MoTa" type="MoTaType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaTuyen">
+        <xs:selector xpath="Tuyen"/>
+        <xs:field xpath="MaTuyen"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="MaTuyenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="TU\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TenTuyenType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaBenDiType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="BN\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaBenDenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="BN\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="KhoangCachType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ThoiGianType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MoTaType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

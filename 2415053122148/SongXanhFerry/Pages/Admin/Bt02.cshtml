@@ -1,0 +1,71 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt02Model
+@{
+    ViewData["Title"] = "Bài 2 · Quản lý khách hàng với XML";
+    ViewData["Sub"] = "Ứng dụng đọc file KhachHang.xml vào DataSet (ReadXml), tìm kiếm, sắp xếp, thêm/sửa/xóa rồi ghi lại bằng WriteXml.";
+    bool ed = Model.Editing;
+    string Dir(string col) => Model.Sort == col && Model.Dir == "asc" ? "desc" : "asc";
+    string Arrow(string col) => Model.Sort == col ? (Model.Dir == "asc" ? " ▲" : " ▼") : "";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="cols">
+    <div class="card">
+        <div class="toolbar">
+            <form method="get" class="toolbar" style="flex:1">
+                <input type="hidden" name="sort" value="@Model.Sort" /><input type="hidden" name="dir" value="@Model.Dir" />
+                <input class="inp" name="q" value="@Model.Q" placeholder="Tìm theo tên, điện thoại, email, CCCD..." style="flex:1;min-width:200px" />
+                <button class="btn btn-primary" type="submit">Tìm</button>
+                @if (Model.Q.Length > 0) { <a class="btn btn-ghost" href="/Admin/Bt02">Bỏ lọc</a> }
+            </form>
+            <form method="post" asp-page-handler="Sync"><button class="btn btn-soft" type="submit" data-confirm="Ghi toàn bộ bảng KhachHang từ file XML lên SQL Server?">Đồng bộ lên SQL Server</button></form>
+        </div>
+        <div class="table-wrap mt3">
+            <table class="table">
+                <thead><tr>
+                    <th><a href="?q=@Model.Q&sort=MaKH&dir=@Dir("MaKH")">Mã@(Arrow("MaKH"))</a></th>
+                    <th><a href="?q=@Model.Q&sort=HoTen&dir=@Dir("HoTen")">Họ tên@(Arrow("HoTen"))</a></th>
+                    <th>Giới tính</th><th>Ngày sinh</th>
+                    <th><a href="?q=@Model.Q&sort=SoDienThoai&dir=@Dir("SoDienThoai")">Điện thoại@(Arrow("SoDienThoai"))</a></th>
+                    <th class="num"><a href="?q=@Model.Q&sort=DiemTichLuy&dir=@Dir("DiemTichLuy")">Điểm@(Arrow("DiemTichLuy"))</a></th><th></th></tr></thead>
+                <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    string ma = Val.Str(r["MaKH"]);
+                    <tr class="@(ed && Model.Form["MaKH"] == ma ? "sel" : "")">
+                        <td><b>@ma</b></td><td>@Val.Str(r["HoTen"])</td><td>@Val.Str(r["GioiTinh"])</td><td>@Val.ShowDate(Val.Str(r["NgaySinh"]))</td>
+                        <td>@Val.Str(r["SoDienThoai"])</td><td class="num">@Val.Int(r["DiemTichLuy"])</td>
+                        <td style="white-space:nowrap">
+                            <a class="btn btn-sm btn-ghost" href="/Admin/Bt02?edit=@ma">Sửa</a>
+                            <form method="post" asp-page-handler="Delete" style="display:inline"><input type="hidden" name="ma" value="@ma" /><button class="btn btn-sm btn-ghost" type="submit" data-confirm="Xóa khách hàng @ma?">Xóa</button></form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">@Model.Rows.Count / @Model.Total khách hàng. Bấm tiêu đề cột để sắp xếp.</p>
+    </div>
+    <div class="card sticky">
+        <h3 style="margin-top:0">@(ed ? "Sửa khách hàng " + Model.Form["MaKH"] : "Thêm khách hàng")</h3>
+        <form method="post" asp-page-handler="Save" class="form-grid" style="grid-template-columns:1fr 1fr">
+            <input type="hidden" name="mode" value="@(ed ? "edit" : "new")" />
+            <label class="f" style="grid-column:1/3">Mã KH
+                @if (ed) { <input class="inp" name="MaKH" value="@Model.Form["MaKH"]" readonly /> }
+                else { <input class="inp" name="MaKH" placeholder="Để trống → tự tạo @Model.NextCode" maxlength="10" /> }
+            </label>
+            <label class="f" style="grid-column:1/3">Họ tên <span class="req">*</span><input class="inp" name="HoTen" value="@Model.Form["HoTen"]" required maxlength="100" /></label>
+            <label class="f">Giới tính
+                <select class="inp" name="GioiTinh"><option value="">(chưa rõ)</option>@foreach (var g in Schema.GioiTinh) { <option selected="@(Model.Form["GioiTinh"] == g)">@g</option> }</select></label>
+            <label class="f">Ngày sinh<input class="inp" type="date" name="NgaySinh" value="@Model.Form["NgaySinh"]" /></label>
+            <label class="f">Số điện thoại<input class="inp" name="SoDienThoai" value="@Model.Form["SoDienThoai"]" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" /></label>
+            <label class="f">CCCD<input class="inp" name="CCCD" value="@Model.Form["CCCD"]" inputmode="numeric" maxlength="12" /></label>
+            <label class="f" style="grid-column:1/3">Email<input class="inp" type="email" name="Email" value="@Model.Form["Email"]" maxlength="100" /></label>
+            <label class="f">Điểm tích lũy<input class="inp" type="number" min="0" name="DiemTichLuy" value="@(Model.Form["DiemTichLuy"].Length == 0 ? "0" : Model.Form["DiemTichLuy"])" /></label>
+            <div class="toolbar" style="grid-column:1/3">
+                <button class="btn btn-primary" type="submit">@(ed ? "Lưu thay đổi" : "Thêm khách hàng")</button>
+                @if (ed) { <a class="btn btn-ghost" href="/Admin/Bt02">Hủy sửa</a> }
+            </div>
+        </form>
+        <p class="hint">Số điện thoại và CCCD không được trùng. Không xóa được khách hàng đã có vé.</p>
+    </div>
+</div>

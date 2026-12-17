@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTau>
+  <Tau>
+    <MaTau>TA01</MaTau>
+    <TenTau>Sóng Xanh 01</TenTau>
+    <LoaiTau>Tàu cao tốc</LoaiTau>
+    <SoHang>14</SoHang>
+    <SoCot>6</SoCot>
+    <NamDong>2023</NamDong>
+    <TienNghi>Điều hòa, ghế ngả, wifi, áo phao đầy đủ</TienNghi>
+    <TrangThai>Hoạt động</TrangThai>
+  </Tau>
+  <Tau>
+    <MaTau>TA02</MaTau>
+    <TenTau>Sóng Xanh 02</TenTau>
+    <LoaiTau>Tàu cao tốc</LoaiTau>
+    <SoHang>12</SoHang>
+    <SoCot>6</SoCot>
+    <NamDong>2024</NamDong>
+    <TienNghi>Điều hòa, ghế ngả, wifi, áo phao đầy đủ</TienNghi>
+    <TrangThai>Hoạt động</TrangThai>
+  </Tau>
+  <Tau>
+    <MaTau>TA03</MaTau>
+    <TenTau>Hải Âu 06</TenTau>
+    <LoaiTau>Tàu cao tốc</LoaiTau>
+    <SoHang>10</SoHang>
+    <SoCot>6</SoCot>
+    <NamDong>2022</NamDong>
+    <TienNghi>Điều hòa, khoang hành lý lớn, áo phao đầy đủ</TienNghi>
+    <TrangThai>Hoạt động</TrangThai>
+  </Tau>
+  <Tau>
+    <MaTau>TA04</MaTau>
+    <TenTau>Tò Vò 09</TenTau>
+    <LoaiTau>Cano</LoaiTau>
+    <SoHang>4</SoHang>
+    <SoCot>4</SoCot>
+    <NamDong>2024</NamDong>
+    <TienNghi>Cano du lịch, ngắm cảnh trên boong, áo phao</TienNghi>
+    <TrangThai>Hoạt động</TrangThai>
+  </Tau>
+  <Tau>
+    <MaTau>TA05</MaTau>
+    <TenTau>Cù Lao Express</TenTau>
+    <LoaiTau>Tàu cao tốc</LoaiTau>
+    <SoHang>10</SoHang>
+    <SoCot>6</SoCot>
+    <NamDong>2025</NamDong>
+    <TienNghi>Điều hòa, ghế ngả, khoang hành lý, áo phao</TienNghi>
+    <TrangThai>Hoạt động</TrangThai>
+  </Tau>
+  <Tau>
+    <MaTau>TA06</MaTau>
+    <TenTau>Bé Xanh 02</TenTau>
+    <LoaiTau>Cano</LoaiTau>
+    <SoHang>4</SoHang>
+    <SoCot>4</SoCot>
+    <NamDong>2021</NamDong>
+    <TienNghi>Cano du lịch, đang bảo dưỡng định kỳ</TienNghi>
+    <TrangThai>Bảo dưỡng</TrangThai>
+  </Tau>
+</DanhSachTau>

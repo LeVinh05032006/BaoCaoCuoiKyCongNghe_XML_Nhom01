@@ -1,0 +1,26 @@
+@page
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Liên hệ</div>
+        <h1>Liên hệ &amp; hỗ trợ</h1>
+        <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn trước, trong và sau chuyến đi.</p>
+    </div>
+</section>
+<div class="container lift">
+    <div class="grid g3">
+        <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-phone" /></svg></div><h3>Tổng đài</h3><p><b style="font-size:20px;color:var(--navy)">@AppInfo.Hotline</b><br />05:30 - 21:00 hằng ngày</p></div>
+        <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-mail" /></svg></div><h3>Email</h3><p>hotro@@songxanhferry.example<br />Phản hồi trong vòng 24 giờ</p></div>
+        <div class="card feat"><div class="ico"><svg class="ic"><use href="#i-pin" /></svg></div><h3>Quầy vé các cảng</h3><p>Cảng Sa Kỳ (Quảng Ngãi)<br />Cảng Lý Sơn · Cảng Cửa Đại (Hội An)</p></div>
+    </div>
+    <div class="card mt3">
+        <h3 class="t">Câu hỏi thường gặp</h3>
+        <details class="tr" open><summary><b>Tôi có thể đặt vé trước bao lâu?</b></summary><p class="muted" style="margin:8px 0 14px 18px">Bạn có thể đặt vé cho mọi chuyến còn chỗ, đến trước giờ khởi hành @AppInfo.CloseMinutes phút.</p></details>
+        <details class="tr"><summary><b>Làm sao biết chuyến bị hoãn do thời tiết?</b></summary><p class="muted" style="margin:8px 0 14px 18px">Chuyến tạm dừng sẽ hiển thị trạng thái "Tạm dừng" ở trang tìm chuyến và không cho đặt thêm vé.</p></details>
+        <details class="tr"><summary><b>Tôi quên mã vé thì làm thế nào?</b></summary><p class="muted" style="margin:8px 0 14px 18px">Vào trang <a href="/TraCuu">Tra cứu vé</a> và nhập số điện thoại đã dùng khi đặt, hệ thống sẽ hiện toàn bộ vé của bạn.</p></details>
+        <details class="tr"><summary><b>Trẻ em có được giảm giá không?</b></summary><p class="muted" style="margin:8px 0 14px 18px">Trẻ em giảm 50%, người cao tuổi giảm 20% so với giá vé người lớn (xem bảng giá).</p></details>
+    </div>
+</div>
+<div style="height:60px"></div>

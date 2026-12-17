@@ -1,0 +1,24 @@
+@model System.Data.DataTable
+@if (Model.Rows.Count == 0)
+{
+    <div class="empty"><p class="muted">Không có dòng dữ liệu nào.</p></div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr>@foreach (System.Data.DataColumn c in Model.Columns) { <th class="@(c.DataType == typeof(int) ? "num" : "")">@c.ColumnName</th> }</tr></thead>
+            <tbody>
+            @foreach (System.Data.DataRow r in Model.Rows)
+            {
+                <tr>@foreach (System.Data.DataColumn c in Model.Columns)
+                    {
+                        if (c.DataType == typeof(int)) { <td class="num">@(((int)r[c]).ToString("N0", Val.Vi))</td> }
+                        else { <td>@Val.Str(r[c])</td> }
+                    }</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="hint">@Model.Rows.Count dòng.</p>
+}

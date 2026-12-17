@@ -1,0 +1,63 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt08Model
+@{
+    ViewData["Title"] = "Bài 8 · Tìm kiếm trực tiếp";
+    ViewData["Sub"] = "Gõ đến đâu kết quả lọc đến đó, không cần gõ dấu tiếng Việt, nhiều từ khóa cách nhau bằng dấu cách, từ khớp được tô sáng.";
+}
+<div class="card">
+    <div class="toolbar">
+        <select class="inp" id="tbl" style="max-width:240px">
+            @foreach (var n in SongXanhFerry.Pages.Admin.Bt08Model.Tables) { <option value="@n">@Schema.Get(n).Caption (@n)</option> }
+        </select>
+        <input class="inp live-input" id="kw" style="flex:1;min-width:260px" placeholder="Thử gõ: ly son, sa ky, 0912, cano ..." autocomplete="off" autofocus />
+    </div>
+    <p class="hint" id="info">Đang tải...</p>
+    <div id="out"></div>
+</div>
+@section Scripts {
+<script>
+(function () {
+  var kw = document.getElementById('kw'), tbl = document.getElementById('tbl'), out = document.getElementById('out'), info = document.getElementById('info');
+  var timer = null, seq = 0;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function plain(s) { // bỏ dấu nhưng giữ nguyên độ dài chuỗi để tô sáng đúng vị trí
+    var r = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i), b = ch.normalize('NFD').charAt(0);
+      if (ch === 'đ' || ch === 'Đ') b = 'd';
+      r += b.toLowerCase();
+    }
+    return r;
+  }
+  function mark(text, tokens) {
+    var p = plain(text), flags = new Array(text.length + 1).join('0').split('');
+    tokens.forEach(function (k) { if (!k) return; var i = p.indexOf(k); while (i >= 0) { for (var j = i; j < i + k.length; j++) flags[j] = '1'; i = p.indexOf(k, i + k.length); } });
+    var res = '', open = false;
+    for (var i = 0; i < text.length; i++) {
+      if (flags[i] === '1' && !open) { res += '<mark>'; open = true; }
+      if (flags[i] !== '1' && open) { res += '</mark>'; open = false; }
+      res += esc(text.charAt(i));
+    }
+    return res + (open ? '</mark>' : '');
+  }
+  function run() {
+    var my = ++seq, q = kw.value.trim();
+    fetch('/Admin/Bt08?handler=Search&t=' + encodeURIComponent(tbl.value) + '&q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (my !== seq) return;
+        var tokens = plain(q).split(/\s+/).filter(Boolean);
+        info.textContent = 'Tìm thấy ' + d.count + ' / ' + d.total + ' dòng' + (d.limited ? ' (hiển thị 200 dòng đầu)' : '') + '.';
+        if (d.count === 0) { out.innerHTML = '<div class="empty"><p class="muted">Không có dòng nào khớp.</p></div>'; return; }
+        var h = '<div class="table-wrap"><table class="table"><thead><tr>' + d.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        d.rows.forEach(function (r) { h += '<tr>' + r.map(function (v) { return '<td>' + mark(v, tokens) + '</td>'; }).join('') + '</tr>'; });
+        out.innerHTML = h + '</tbody></table></div>';
+      })
+      .catch(function (e) { info.textContent = 'Không tìm được: ' + e.message; });
+  }
+  kw.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 180); });
+  tbl.addEventListener('change', run);
+  run();
+})();
+</script>
+}

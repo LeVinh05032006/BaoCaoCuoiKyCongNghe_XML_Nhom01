@@ -1,0 +1,53 @@
+@page
+@model TuyenGiaModel
+@{
+    ViewData["Title"] = "Tuyến & giá vé";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Tuyến &amp; giá vé</div>
+        <h1>Tuyến tàu &amp; bảng giá vé</h1>
+        <p>Giá vé niêm yết, đã bao gồm bảo hiểm hành khách và áo phao.</p>
+    </div>
+</section>
+<div class="container lift">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Tuyến</th><th>Bến đi</th><th>Bến đến</th><th class="num">Khoảng cách</th><th class="num">Thời gian</th><th class="num">Giá vé từ</th><th class="num">Chuyến sắp chạy</th><th></th></tr></thead>
+            <tbody>
+            @foreach (TuyenRow r in Model.Rows)
+            {
+                <tr>
+                    <td><b>@r.Ten</b><div class="muted small">@r.Ma</div></td>
+                    <td>@r.DiName</td><td>@r.DenName</td>
+                    <td class="num">@r.Km km</td><td class="num">@r.Phut phút</td>
+                    <td class="num"><b style="color:var(--coral-d)">@Val.Money(r.MinGia)</b>@(r.MaxGia > r.MinGia ? " - " + Val.Money(r.MaxGia) : "")</td>
+                    <td class="num">@r.SoChuyen</td>
+                    <td class="right"><a class="btn btn-primary btn-sm" href="/Tim?di=@r.Di&amp;den=@r.Den&amp;ngay=@DateTime.Today.ToString("yyyy-MM-dd")">Đặt vé</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid g2 mt3">
+        <div class="card">
+            <h3 class="t">Hệ số giá theo loại khách</h3>
+            <table class="table"><thead><tr><th>Loại khách</th><th class="num">Giá so với vé người lớn</th></tr></thead>
+                <tbody>
+                    @foreach (string l in Schema.LoaiKhach) { <tr><td>@l</td><td class="num"><b>@Pricing.TypePct(l)%</b></td></tr> }
+                </tbody></table>
+            <p class="hint">Trẻ em từ 6 đến dưới 12 tuổi tính giá trẻ em. Người cao tuổi từ 60 tuổi trở lên.</p>
+        </div>
+        <div class="card">
+            <h3 class="t">Hạng ghế</h3>
+            <table class="table"><thead><tr><th>Hạng ghế</th><th>Áp dụng</th><th class="num">Phụ thu</th></tr></thead>
+                <tbody>
+                    <tr><td>Ghế thường</td><td>Mọi tàu, mọi hàng ghế</td><td class="num"><b>0%</b></td></tr>
+                    <tr><td>Ghế VIP</td><td>Hai hàng đầu của tàu cao tốc</td><td class="num"><b>+20%</b></td></tr>
+                </tbody></table>
+            <p class="hint">Giá vé được làm tròn đến hàng nghìn đồng. Giá hiển thị khi đặt vé là giá cuối cùng.</p>
+        </div>
+    </div>
+</div>
+<div style="height:60px"></div>

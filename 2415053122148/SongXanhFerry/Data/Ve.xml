@@ -1,0 +1,893 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachVe>
+  <Ve>
+    <MaVe>VE0001</MaVe>
+    <MaChuyen>CT0005</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>A3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>300000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0002</MaVe>
+    <MaChuyen>CT0005</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>F5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0003</MaVe>
+    <MaChuyen>CT0005</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>G4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0004</MaVe>
+    <MaChuyen>CT0005</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>K3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-24</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0005</MaVe>
+    <MaChuyen>CT0007</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>D4</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>184000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0006</MaVe>
+    <MaChuyen>CT0007</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>D6</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0007</MaVe>
+    <MaChuyen>CT0007</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>H4</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>115000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0008</MaVe>
+    <MaChuyen>CT0011</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>B2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0009</MaVe>
+    <MaChuyen>CT0012</MaChuyen>
+    <MaKH>KH008</MaKH>
+    <SoGhe>A2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0010</MaVe>
+    <MaChuyen>CT0012</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>A3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0011</MaVe>
+    <MaChuyen>CT0013</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>B6</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>264000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0012</MaVe>
+    <MaChuyen>CT0013</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>E2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0013</MaVe>
+    <MaChuyen>CT0013</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>I5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0014</MaVe>
+    <MaChuyen>CT0016</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>C5</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>110000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0015</MaVe>
+    <MaChuyen>CT0016</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>G4</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>110000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0016</MaVe>
+    <MaChuyen>CT0016</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>I2</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>110000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0017</MaVe>
+    <MaChuyen>CT0025</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>B1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0018</MaVe>
+    <MaChuyen>CT0025</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>C3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0019</MaVe>
+    <MaChuyen>CT0025</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>D4</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>96000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0020</MaVe>
+    <MaChuyen>CT0027</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>A4</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>60000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0021</MaVe>
+    <MaChuyen>CT0027</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>C4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0022</MaVe>
+    <MaChuyen>CT0027</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>D3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0023</MaVe>
+    <MaChuyen>CT0029</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>E1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-24</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0024</MaVe>
+    <MaChuyen>CT0029</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>E4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0025</MaVe>
+    <MaChuyen>CT0029</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>F3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0026</MaVe>
+    <MaChuyen>CT0035</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>E6</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>125000</GiaBan>
+    <NgayDat>2026-10-27</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0027</MaVe>
+    <MaChuyen>CT0035</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>H2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0028</MaVe>
+    <MaChuyen>CT0035</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>K2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-27</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0029</MaVe>
+    <MaChuyen>CT0035</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>L1</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>125000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0030</MaVe>
+    <MaChuyen>CT0036</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>J5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0031</MaVe>
+    <MaChuyen>CT0040</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>C2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0032</MaVe>
+    <MaChuyen>CT0040</MaChuyen>
+    <MaKH>KH008</MaKH>
+    <SoGhe>F2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0033</MaVe>
+    <MaChuyen>CT0040</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>J3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-11-02</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0034</MaVe>
+    <MaChuyen>CT0041</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>B4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0035</MaVe>
+    <MaChuyen>CT0041</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>C3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0036</MaVe>
+    <MaChuyen>CT0041</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>C4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0037</MaVe>
+    <MaChuyen>CT0041</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>D2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-27</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0038</MaVe>
+    <MaChuyen>CT0043</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>A3</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>60000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0039</MaVe>
+    <MaChuyen>CT0045</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>B3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>264000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0040</MaVe>
+    <MaChuyen>CT0045</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>C4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0041</MaVe>
+    <MaChuyen>CT0045</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>D3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0042</MaVe>
+    <MaChuyen>CT0047</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>H3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-25</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0043</MaVe>
+    <MaChuyen>CT0048</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>A6</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>264000</GiaBan>
+    <NgayDat>2026-11-02</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0044</MaVe>
+    <MaChuyen>CT0048</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>G3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-27</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0045</MaVe>
+    <MaChuyen>CT0048</MaChuyen>
+    <MaKH>KH002</MaKH>
+    <SoGhe>I3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0046</MaVe>
+    <MaChuyen>CT0049</MaChuyen>
+    <MaKH>KH008</MaKH>
+    <SoGhe>D1</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>200000</GiaBan>
+    <NgayDat>2026-10-27</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0047</MaVe>
+    <MaChuyen>CT0049</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>J3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0048</MaVe>
+    <MaChuyen>CT0053</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>E5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0049</MaVe>
+    <MaChuyen>CT0053</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>H5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0050</MaVe>
+    <MaChuyen>CT0053</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>K3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-03</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0051</MaVe>
+    <MaChuyen>CT0054</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>B3</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>240000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0052</MaVe>
+    <MaChuyen>CT0054</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>H5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0053</MaVe>
+    <MaChuyen>CT0056</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>F3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-11-02</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0054</MaVe>
+    <MaChuyen>CT0059</MaChuyen>
+    <MaKH>KH008</MaKH>
+    <SoGhe>A1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0055</MaVe>
+    <MaChuyen>CT0059</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>A3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0056</MaVe>
+    <MaChuyen>CT0059</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>C2</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>96000</GiaBan>
+    <NgayDat>2026-11-03</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0057</MaVe>
+    <MaChuyen>CT0059</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>D4</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>60000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0058</MaVe>
+    <MaChuyen>CT0062</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>B3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>264000</GiaBan>
+    <NgayDat>2026-10-26</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0059</MaVe>
+    <MaChuyen>CT0065</MaChuyen>
+    <MaKH>KH004</MaKH>
+    <SoGhe>G5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-02</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0060</MaVe>
+    <MaChuyen>CT0065</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>K2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0061</MaVe>
+    <MaChuyen>CT0071</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>A1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>276000</GiaBan>
+    <NgayDat>2026-11-02</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0062</MaVe>
+    <MaChuyen>CT0071</MaChuyen>
+    <MaKH>KH012</MaKH>
+    <SoGhe>D3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0063</MaVe>
+    <MaChuyen>CT0071</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>G1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0064</MaVe>
+    <MaChuyen>CT0071</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>I6</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>115000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0065</MaVe>
+    <MaChuyen>CT0077</MaChuyen>
+    <MaKH>KH001</MaKH>
+    <SoGhe>E5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0066</MaVe>
+    <MaChuyen>CT0077</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>I2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0067</MaVe>
+    <MaChuyen>CT0080</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>A1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>264000</GiaBan>
+    <NgayDat>2026-11-03</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0068</MaVe>
+    <MaChuyen>CT0080</MaChuyen>
+    <MaKH>KH003</MaKH>
+    <SoGhe>F1</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>176000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0069</MaVe>
+    <MaChuyen>CT0080</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>F5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0070</MaVe>
+    <MaChuyen>CT0080</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>H5</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>110000</GiaBan>
+    <NgayDat>2026-10-29</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0071</MaVe>
+    <MaChuyen>CT0082</MaChuyen>
+    <MaKH>KH009</MaKH>
+    <SoGhe>B4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>300000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0072</MaVe>
+    <MaChuyen>CT0082</MaChuyen>
+    <MaKH>KH008</MaKH>
+    <SoGhe>C4</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-04</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0073</MaVe>
+    <MaChuyen>CT0082</MaChuyen>
+    <MaKH>KH002</MaKH>
+    <SoGhe>E3</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>200000</GiaBan>
+    <NgayDat>2026-11-04</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0074</MaVe>
+    <MaChuyen>CT0082</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>H1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0075</MaVe>
+    <MaChuyen>CT0083</MaChuyen>
+    <MaKH>KH006</MaKH>
+    <SoGhe>F3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0076</MaVe>
+    <MaChuyen>CT0083</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>I2</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>200000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0077</MaVe>
+    <MaChuyen>CT0083</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>K3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>250000</GiaBan>
+    <NgayDat>2026-11-05</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0078</MaVe>
+    <MaChuyen>CT0083</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>L2</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>200000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0079</MaVe>
+    <MaChuyen>CT0085</MaChuyen>
+    <MaKH>KH002</MaKH>
+    <SoGhe>A6</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>300000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0080</MaVe>
+    <MaChuyen>CT0088</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>C1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>230000</GiaBan>
+    <NgayDat>2026-10-30</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0081</MaVe>
+    <MaChuyen>CT0088</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>I1</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>115000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0082</MaVe>
+    <MaChuyen>CT0092</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>B4</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>60000</GiaBan>
+    <NgayDat>2026-10-28</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0083</MaVe>
+    <MaChuyen>CT0092</MaChuyen>
+    <MaKH>KH002</MaKH>
+    <SoGhe>C2</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0084</MaVe>
+    <MaChuyen>CT0092</MaChuyen>
+    <MaKH>KH005</MaKH>
+    <SoGhe>C3</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-11-04</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0085</MaVe>
+    <MaChuyen>CT0092</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>D1</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>120000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0086</MaVe>
+    <MaChuyen>CT0093</MaChuyen>
+    <MaKH>KH007</MaKH>
+    <SoGhe>C6</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-11-01</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0087</MaVe>
+    <MaChuyen>CT0096</MaChuyen>
+    <MaKH>KH002</MaKH>
+    <SoGhe>D6</SoGhe>
+    <LoaiKhach>Trẻ em</LoaiKhach>
+    <GiaBan>110000</GiaBan>
+    <NgayDat>2026-10-31</NgayDat>
+    <TrangThai>Đã đặt</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0088</MaVe>
+    <MaChuyen>CT0096</MaChuyen>
+    <MaKH>KH011</MaKH>
+    <SoGhe>E1</SoGhe>
+    <LoaiKhach>Người cao tuổi</LoaiKhach>
+    <GiaBan>176000</GiaBan>
+    <NgayDat>2026-11-04</NgayDat>
+    <TrangThai>Đã thanh toán</TrangThai>
+  </Ve>
+  <Ve>
+    <MaVe>VE0089</MaVe>
+    <MaChuyen>CT0096</MaChuyen>
+    <MaKH>KH010</MaKH>
+    <SoGhe>H5</SoGhe>
+    <LoaiKhach>Người lớn</LoaiKhach>
+    <GiaBan>220000</GiaBan>
+    <NgayDat>2026-11-05</NgayDat>
+    <TrangThai>Đã hủy</TrangThai>
+  </Ve>
+</DanhSachVe>

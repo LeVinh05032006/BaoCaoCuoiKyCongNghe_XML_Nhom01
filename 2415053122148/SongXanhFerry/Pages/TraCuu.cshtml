@@ -1,0 +1,68 @@
+@page
+@model TraCuuModel
+@{
+    ViewData["Title"] = "Tra cứu vé";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Tra cứu vé</div>
+        <h1>Tra cứu &amp; hủy vé</h1>
+        <p>Nhập số điện thoại đã dùng khi đặt vé để xem lại, in hoặc hủy vé.</p>
+    </div>
+</section>
+
+<div class="container lift">
+    <div class="card">
+        <form method="get" class="form-grid" style="grid-template-columns:1fr 1fr auto;align-items:end">
+            <label class="f">Số điện thoại <span class="req">*</span><input class="inp" name="sdt" value="@Model.Sdt" inputmode="numeric" maxlength="10" pattern="0[0-9]{9}" required placeholder="09xxxxxxxx" /></label>
+            <label class="f">Mã vé (không bắt buộc)<input class="inp" name="ma" value="@Model.MaVe" maxlength="10" placeholder="VE0001" /></label>
+            <button class="btn btn-primary" type="submit" style="height:42px"><svg class="ic"><use href="#i-search" /></svg> Tra cứu</button>
+        </form>
+        <p class="hint">Dùng số điện thoại mẫu <b>0912340000</b> để xem thử vé có sẵn trong dữ liệu.</p>
+    </div>
+
+    <div class="mt3">
+    @if (Model.Message.Length > 0) { <div class="alert ok">@Model.Message</div> }
+    @if (Model.Error.Length > 0) { <div class="alert err">@Model.Error</div> }
+    @if (Model.Searched && Model.Tickets.Count == 0)
+    {
+        <div class="empty"><svg class="ic"><use href="#i-ticket" /></svg><h3 class="mt1">Không tìm thấy vé nào</h3><p class="muted">Kiểm tra lại số điện thoại (10 chữ số) hoặc mã vé.</p></div>
+    }
+    else if (Model.Tickets.Count > 0)
+    {
+        <p class="muted">Tìm thấy <b>@Model.Tickets.Count</b> vé.</p>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Mã vé</th><th>Hành khách</th><th>Tuyến</th><th>Khởi hành</th><th>Tàu</th><th>Ghế</th><th class="num">Giá</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                @foreach (TicketView v in Model.Tickets)
+                {
+                    <tr>
+                        <td><b>@v.MaVe</b></td>
+                        <td>@v.TenKH</td>
+                        <td>@v.Trip.TenTuyen</td>
+                        <td class="nowrap">@v.Trip.Gio · @v.Trip.Ngay.ToString("dd/MM/yyyy")</td>
+                        <td>@v.Trip.TenTau</td>
+                        <td><span class="badge blue">@v.SoGhe</span></td>
+                        <td class="num">@Val.Money(v.GiaBan)</td>
+                        <td><span class="badge @(v.TrangThai == Schema.Paid ? "ok" : v.TrangThai == Schema.Booked ? "warn" : "bad")">@v.TrangThai</span></td>
+                        <td class="right nowrap">
+                            <a class="btn btn-soft btn-sm" href="/Ve?ma=@v.MaVe&amp;sdt=@Model.Sdt">Xem vé</a>
+                            @if (v.CanCancel)
+                            {
+                                <form method="post" asp-page-handler="Huy" style="display:inline">
+                                    <input type="hidden" name="maVe" value="@v.MaVe" /><input type="hidden" name="sdt" value="@Model.Sdt" />
+                                    <button class="btn btn-red btn-sm" type="submit" data-confirm="Hủy vé @v.MaVe (ghế @v.SoGhe)? Thao tác này không thể hoàn tác.">Hủy vé</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">Chỉ hủy được vé trước giờ khởi hành ít nhất @(AppInfo.CancelMinutes / 60) giờ.</p>
+    }
+    </div>
+</div>
+<div style="height:60px"></div>

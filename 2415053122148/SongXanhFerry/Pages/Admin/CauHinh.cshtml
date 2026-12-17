@@ -1,0 +1,44 @@
+@page
+@model SongXanhFerry.Pages.Admin.CauHinhModel
+@{
+    ViewData["Title"] = "Cấu hình kết nối";
+    ViewData["Sub"] = "Thiết lập SQL Server, MySQL và chọn nguồn dữ liệu cho website. Mật khẩu để trống nghĩa là giữ nguyên.";
+}
+<partial name="_AdminMsg" model="Model" />
+@if (Model.SqlTested) { <div class="alert @(Model.SqlOk ? "ok" : "err")">SQL Server: @Model.SqlInfo</div> }
+@if (Model.MyTested) { <div class="alert @(Model.MyOk ? "ok" : "err")">MySQL: @Model.MyInfo</div> }
+<form method="post" class="cols even">
+    <div class="card">
+        <h3 style="margin-top:0">SQL Server</h3>
+        <div class="form-grid" style="grid-template-columns:1fr">
+            <label class="f">Máy chủ<input class="inp" name="SqlServer" value="@AppConfig.SqlServer" required /></label>
+            <label class="f">Tên CSDL<input class="inp" name="SqlDatabase" value="@AppConfig.SqlDatabase" required maxlength="60" /></label>
+            <label class="check"><input type="checkbox" name="SqlWindowsAuth" value="1" checked="@AppConfig.SqlWindowsAuth" /> Dùng Windows Authentication</label>
+            <label class="f">Tài khoản<input class="inp" name="SqlUser" value="@AppConfig.SqlUser" /></label>
+            <label class="f">Mật khẩu<input class="inp" type="password" name="SqlPassword" autocomplete="new-password" placeholder="(giữ nguyên)" /></label>
+        </div>
+    </div>
+    <div class="card">
+        <h3 style="margin-top:0">MySQL</h3>
+        <div class="form-grid" style="grid-template-columns:1fr 120px">
+            <label class="f">Máy chủ<input class="inp" name="MySqlHost" value="@AppConfig.MySqlHost" required /></label>
+            <label class="f">Cổng<input class="inp" name="MySqlPort" value="@AppConfig.MySqlPort" required inputmode="numeric" /></label>
+            <label class="f" style="grid-column:1/3">Tên CSDL<input class="inp" name="MySqlDatabase" value="@AppConfig.MySqlDatabase" required maxlength="60" /></label>
+            <label class="f">Tài khoản<input class="inp" name="MySqlUser" value="@AppConfig.MySqlUser" /></label>
+            <label class="f">Mật khẩu<input class="inp" type="password" name="MySqlPassword" autocomplete="new-password" placeholder="(giữ nguyên)" /></label>
+        </div>
+    </div>
+    <div class="card" style="grid-column:1/3">
+        <h3 style="margin-top:0">Nguồn dữ liệu của website</h3>
+        <select class="inp" name="NguonDuLieu" style="max-width:560px">
+            <option value="Auto" selected="@(AppConfig.NguonDuLieu == "Auto")">Tự động — dùng SQL Server khi kết nối được, nếu không dùng file XML (khuyên dùng)</option>
+            <option value="Sql" selected="@(AppConfig.NguonDuLieu == "Sql")">Chỉ SQL Server</option>
+            <option value="Xml" selected="@(AppConfig.NguonDuLieu == "Xml")">Chỉ file XML</option>
+        </select>
+        <p class="hint">Đang dùng: <b>@Repo.ModeText</b> — @Repo.SqlMessage</p>
+        <div class="toolbar mt3">
+            <button class="btn btn-primary" type="submit" asp-page-handler="Luu">Lưu cấu hình</button>
+            <button class="btn btn-soft" type="submit" asp-page-handler="Thu">Kiểm tra kết nối</button>
+        </div>
+    </div>
+</form>

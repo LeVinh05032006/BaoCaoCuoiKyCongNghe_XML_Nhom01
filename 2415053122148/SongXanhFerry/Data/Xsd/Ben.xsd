@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/Ben.xml (Bến tàu) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachBen">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Ben" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaBen" type="MaBenType"/>
+              <xs:element name="TenBen" type="TenBenType"/>
+              <xs:element name="DiaChi" type="DiaChiType"/>
+              <xs:element name="TinhThanh" type="TinhThanhType"/>
+              <xs:element name="DienThoai" type="DienThoaiType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaBen">
+        <xs:selector xpath="Ben"/>
+        <xs:field xpath="MaBen"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="MaBenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="BN\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TenBenType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DiaChiType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TinhThanhType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DienThoaiType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

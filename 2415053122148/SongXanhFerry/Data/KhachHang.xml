@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachKhachHang>
+  <KhachHang>
+    <MaKH>KH001</MaKH>
+    <HoTen>Nguyễn Văn An</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1965-01-01</NgaySinh>
+    <SoDienThoai>0912340000</SoDienThoai>
+    <Email>an.nguyen@example.com</Email>
+    <CCCD>051200000000</CCCD>
+    <DiemTichLuy>0</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH002</MaKH>
+    <HoTen>Trần Thị Bích</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1970-08-12</NgaySinh>
+    <SoDienThoai>0912341111</SoDienThoai>
+    <Email>bich.tran@example.com</Email>
+    <CCCD>051200013579</CCCD>
+    <DiemTichLuy>37</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH003</MaKH>
+    <HoTen>Lê Minh Châu</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1975-03-23</NgaySinh>
+    <SoDienThoai>0912342222</SoDienThoai>
+    <Email>chau.le@example.com</Email>
+    <CCCD>051200027158</CCCD>
+    <DiemTichLuy>74</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH004</MaKH>
+    <HoTen>Phạm Quốc Dũng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1980-10-07</NgaySinh>
+    <SoDienThoai>0912343333</SoDienThoai>
+    <Email>dung.pham@example.com</Email>
+    <CCCD>051200040737</CCCD>
+    <DiemTichLuy>111</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH005</MaKH>
+    <HoTen>Huỳnh Thu Hà</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1985-05-18</NgaySinh>
+    <SoDienThoai>0912344444</SoDienThoai>
+    <Email>ha.huynh@example.com</Email>
+    <CCCD>051200054316</CCCD>
+    <DiemTichLuy>148</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH006</MaKH>
+    <HoTen>Võ Hoàng Long</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1990-12-02</NgaySinh>
+    <SoDienThoai>0912345555</SoDienThoai>
+    <Email>long.vo@example.com</Email>
+    <CCCD>051200067895</CCCD>
+    <DiemTichLuy>185</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH007</MaKH>
+    <HoTen>Phan Ngọc Mai</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1995-07-13</NgaySinh>
+    <SoDienThoai>0912346666</SoDienThoai>
+    <Email>mai.phan@example.com</Email>
+    <CCCD>051200081474</CCCD>
+    <DiemTichLuy>222</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH008</MaKH>
+    <HoTen>Đặng Đức Phát</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2000-02-24</NgaySinh>
+    <SoDienThoai>0912347777</SoDienThoai>
+    <Email>phat.dang@example.com</Email>
+    <CCCD>051200095053</CCCD>
+    <DiemTichLuy>259</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH009</MaKH>
+    <HoTen>Bùi Thanh Tâm</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1965-09-08</NgaySinh>
+    <SoDienThoai>0912348888</SoDienThoai>
+    <Email>tam.bui@example.com</Email>
+    <CCCD>051200108632</CCCD>
+    <DiemTichLuy>296</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH010</MaKH>
+    <HoTen>Đỗ Anh Tuấn</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1970-04-19</NgaySinh>
+    <SoDienThoai>0912349999</SoDienThoai>
+    <Email>tuan.do@example.com</Email>
+    <CCCD>051200122211</CCCD>
+    <DiemTichLuy>333</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH011</MaKH>
+    <HoTen>Ngô Kim Yến</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1975-11-03</NgaySinh>
+    <SoDienThoai>0912351110</SoDienThoai>
+    <Email>yen.ngo@example.com</Email>
+    <CCCD>051200135790</CCCD>
+    <DiemTichLuy>370</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH012</MaKH>
+    <HoTen>Dương Gia Bảo</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1980-06-14</NgaySinh>
+    <SoDienThoai>0912352221</SoDienThoai>
+    <Email>bao.duong@example.com</Email>
+    <CCCD>051200149369</CCCD>
+    <DiemTichLuy>7</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH013</MaKH>
+    <HoTen>Đặng Minh Khôi</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1998-04-12</NgaySinh>
+    <SoDienThoai>0905551234</SoDienThoai>
+    <Email>khoi.dang@example.com</Email>
+    <CCCD>051200000013</CCCD>
+    <DiemTichLuy>0</DiemTichLuy>
+  </KhachHang>
+  <KhachHang>
+    <MaKH>KH014</MaKH>
+    <HoTen>Võ Thị Lan Anh</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>2001-09-30</NgaySinh>
+    <SoDienThoai>0906667890</SoDienThoai>
+    <Email>lananh.vo@example.com</Email>
+    <CCCD>051200000014</CCCD>
+    <DiemTichLuy>0</DiemTichLuy>
+  </KhachHang>
+</DanhSachKhachHang>

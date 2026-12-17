@@ -1,0 +1,20 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt11Model
+@{
+    ViewData["Title"] = "Bài 11 · Đồng bộ MySQL → XML → SQL Server";
+    ViewData["Sub"] = "Lấy dữ liệu từ MySQL, ghi trung gian ra XML rồi nạp vào SQL Server. Có nhật ký từng bước.";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="cols even">
+    <div class="alert @(Model.MyOk ? "info" : "warn")">MySQL: @Model.MyInfo</div>
+    <div class="alert @(Model.SqlOk ? "info" : "warn")">SQL Server: @Model.SqlInfo</div>
+</div>
+<div class="card">
+    <form method="post" asp-page-handler="DongBo" class="toolbar">
+        <label class="check"><input type="checkbox" name="capnhat" value="1" checked /> Cập nhật dòng đã có</label>
+        <label class="check"><input type="checkbox" name="ghide" value="1" /> Ghi đè luôn file dữ liệu chính (Data/*.xml)</label>
+        <button class="btn btn-primary btn-lg" type="submit" disabled="@(!(Model.MyOk && Model.SqlOk))" data-confirm="Bắt đầu đồng bộ từ MySQL sang SQL Server?" data-once>Đồng bộ ngay</button>
+    </form>
+    @if (Model.Log.Length > 0) { <pre class="logline mt3">@Model.Log</pre> }
+    <p class="hint">Cần chuẩn bị: tạo CSDL mẫu MySQL (BT9) và tạo CSDL SQL Server (BT12 Câu 1). Các file trung gian lưu ở Data/Export/Sync_*.xml.</p>
+</div>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/ChuyenTau.xml (Chuyến tàu) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachChuyenTau">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ChuyenTau" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaChuyen" type="MaChuyenType"/>
+              <xs:element name="MaTuyen" type="MaTuyenType"/>
+              <xs:element name="MaTau" type="MaTauType"/>
+              <xs:element name="NgayKhoiHanh" type="xs:date"/>
+              <xs:element name="GioKhoiHanh" type="GioKhoiHanhType"/>
+              <xs:element name="GiaVe" type="GiaVeType"/>
+              <xs:element name="TrangThai" type="TrangThaiType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaChuyen">
+        <xs:selector xpath="ChuyenTau"/>
+        <xs:field xpath="MaChuyen"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="MaChuyenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="CT\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaTuyenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="TU\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaTauType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="TA\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GioKhoiHanhType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([01]\d|2[0-3]):[0-5]\d"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GiaVeType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TrangThaiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Mở bán"/>
+      <xs:enumeration value="Tạm dừng"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

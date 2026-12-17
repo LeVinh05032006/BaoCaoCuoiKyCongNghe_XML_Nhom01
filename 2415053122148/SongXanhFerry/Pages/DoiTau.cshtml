@@ -1,0 +1,33 @@
+@page
+@model DoiTauModel
+@{
+    ViewData["Title"] = "Đội tàu";
+}
+<section class="page-head">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Đội tàu</div>
+        <h1>Đội tàu @AppInfo.Brand</h1>
+        <p>Tàu cao tốc và cano hiện đại, được đăng kiểm và bảo dưỡng định kỳ.</p>
+    </div>
+</section>
+<div class="container lift">
+    <div class="fleet">
+        @foreach (ShipRow s in Model.Ships)
+        {
+            <div class="ship-card">
+                <div class="pic"><img src="~/img/@s.Img" alt="@s.Ten" loading="lazy" /></div>
+                <div class="body">
+                    <h3>@s.Ten <span class="badge @(s.TrangThai == "Hoạt động" ? "ok" : "warn")">@s.TrangThai</span></h3>
+                    <div class="muted small">@s.Ma · đóng năm @s.Nam</div>
+                    <div class="specs">
+                        <span><svg class="ic"><use href="#i-ship" /></svg>@s.Loai</span>
+                        <span><svg class="ic"><use href="#i-users" /></svg>@s.Ghe ghế</span>
+                        <span><svg class="ic"><use href="#i-buoy" /></svg>Áo phao @s.Ghe cái</span>
+                    </div>
+                    <p class="muted mb0" style="font-size:14px">@s.TienNghi</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div style="height:60px"></div>

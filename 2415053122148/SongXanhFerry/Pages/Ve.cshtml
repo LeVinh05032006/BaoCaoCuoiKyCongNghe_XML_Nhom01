@@ -1,0 +1,91 @@
+@page
+@model VeModel
+@{
+    ViewData["Title"] = "Vé tàu điện tử";
+}
+<section class="page-head no-print">
+    <div class="container">
+        <div class="crumbs"><a href="/">Trang chủ</a> / Vé của bạn</div>
+        <h1>@(Model.Fresh ? "Đặt vé thành công!" : "Vé tàu điện tử")</h1>
+        <p>@(Model.Fresh ? "Vé đã được ghi nhận vào hệ thống. Vui lòng lưu lại mã vé để làm thủ tục lên tàu." : "Xuất trình mã vé và giấy tờ tùy thân tại cảng trước giờ khởi hành.")</p>
+    </div>
+</section>
+
+<div class="container lift">
+@if (Model.Tickets.Count == 0)
+{
+    <div class="empty">
+        <svg class="ic"><use href="#i-ticket" /></svg>
+        <h3 class="mt1">Không tìm thấy vé</h3>
+        <p class="muted">Mã vé hoặc số điện thoại không khớp. Bạn có thể tra cứu lại bằng số điện thoại đã dùng khi đặt vé.</p>
+        <a class="btn btn-primary" href="/TraCuu">Tra cứu vé</a>
+    </div>
+}
+else
+{
+    if (Model.Fresh)
+    {
+        int tong = Model.Tickets.Where(t => t.TrangThai != Schema.Cancelled).Sum(t => t.GiaBan);
+        bool unpaid = Model.Tickets.Any(t => t.TrangThai == Schema.Booked);
+        <div class="alert @(unpaid ? "warn" : "ok") no-print">
+            <b>@Model.Tickets.Count vé</b> · tổng tiền <b>@Val.Money(tong)</b>.
+            @if (unpaid) { <text>Vé đang ở trạng thái <b>giữ chỗ</b>: vui lòng thanh toán tại quầy trước giờ tàu chạy.</text> }
+            else { <text>Vé đã được thanh toán.</text> }
+        </div>
+    }
+    <div class="toolbar no-print mb2">
+        <button class="btn btn-primary" type="button" onclick="window.print()"><svg class="ic"><use href="#i-print" /></svg> In vé</button>
+        <a class="btn btn-ghost" href="/TraCuu?sdt=@Model.Sdt">Xem tất cả vé của tôi</a>
+        <a class="btn btn-ghost" href="/">Đặt thêm vé</a>
+    </div>
+    @foreach (TicketView v in Model.Tickets)
+    {
+        TripInfo t = v.Trip;
+        int rowIdx = string.IsNullOrEmpty(v.SoGhe) ? 0 : v.SoGhe[0] - 'A';
+        bool vip = Pricing.IsVip(t.LoaiTau, rowIdx);
+        string cls = v.TrangThai == Schema.Paid ? "ok" : v.TrangThai == Schema.Booked ? "warn" : "bad";
+        <div class="ticket @(v.TrangThai == Schema.Cancelled ? "cancelled" : "")">
+            <div class="main">
+                <div class="top">
+                    <div class="b"><img class="logo-img" src="~/img/logo.png" alt="" /><span>@AppInfo.Brand<small>VÉ TÀU ĐIỆN TỬ · E-TICKET / BOARDING PASS</small></span></div>
+                    <span class="badge @cls st">@v.TrangThai<small>@En.Status(v.TrangThai)</small></span>
+                </div>
+                <div class="route">
+                    <div class="p"><b>@t.Gio</b><small>@t.TenBenDi</small><em>@En.Port(t.TenBenDi)</em></div>
+                    <div class="mid"><span>⛴</span>@t.ThoiGian phút · @t.KhoangCach km<br /><em>@En.Duration(t.ThoiGian) · @t.KhoangCach km</em></div>
+                    <div class="p right"><b>@t.Arrive.ToString("HH:mm")</b><small>@t.TenBenDen</small><em>@En.Port(t.TenBenDen)</em></div>
+                </div>
+                <div class="info">
+                    <div><small>Hành khách <i>Passenger</i></small><b>@v.TenKH</b></div>
+                    <div><small>Ngày đi <i>Date</i></small><b>@t.Ngay.ToString("dd/MM/yyyy")</b><em>@En.Date(t.Ngay)</em></div>
+                    <div><small>Tàu <i>Vessel</i></small><b>@t.TenTau</b><em>@En.Vessel(t.LoaiTau)</em></div>
+                    <div><small>Loại vé <i>Ticket type</i></small><b>@v.LoaiKhach</b><em>@En.Passenger(v.LoaiKhach)</em></div>
+                    <div><small>Hạng ghế <i>Seat class</i></small><b>@(vip ? "Ghế VIP" : "Phổ thông")</b><em>@(vip ? "VIP seat" : "Standard")</em></div>
+                    <div><small>Giá vé <i>Fare</i></small><b>@Val.Money(v.GiaBan)</b></div>
+                    <div><small>Chuyến <i>Trip no.</i></small><b>@t.MaChuyen</b></div>
+                    <div><small>Điện thoại <i>Phone</i></small><b>@En.MaskPhone(v.Sdt)</b></div>
+                    <div><small>Ngày đặt <i>Booked on</i></small><b>@Val.ShowDate(v.NgayDat)</b></div>
+                </div>
+                <div class="notes">
+                    <div><b>Lưu ý / Notes</b></div>
+                    <ul>
+                        <li>Có mặt tại cảng trước giờ chạy @AppInfo.CloseMinutes phút.<em>Please arrive at the port @AppInfo.CloseMinutes minutes before departure.</em></li>
+                        <li>Mang theo giấy tờ tùy thân (CCCD / hộ chiếu).<em>Bring a valid ID card or passport.</em></li>
+                        <li>Mặc áo phao suốt hành trình, làm theo hướng dẫn của thuyền viên.<em>Wear a life jacket throughout the trip and follow the crew's instructions.</em></li>
+                        <li>Hủy vé miễn phí trước giờ chạy @(AppInfo.CancelMinutes / 60) giờ.<em>Free cancellation up to @(AppInfo.CancelMinutes / 60) hours before departure.</em></li>
+                    </ul>
+                    <p class="contact">Tổng đài / Hotline: <b>@AppInfo.Hotline</b> · @En.Route(t.TenTuyen)</p>
+                </div>
+            </div>
+            <div class="stub">
+                <div><small>Ghế · Seat</small><div class="seatno">@v.SoGhe</div>@if (vip) { <span class="viptag">VIP</span> }</div>
+                <div><small>Mã vé · Ticket no.</small><div class="code">@v.MaVe</div></div>
+                <div class="barcode">@foreach (int w in VeModel.Bars(v.MaVe)) { <i style="width:@(w)px"></i> }</div>
+                <small class="scan">Quét mã tại cổng lên tàu<br />Scan at boarding gate</small>
+            </div>
+            @if (v.TrangThai == Schema.Cancelled) { <div class="stamp">ĐÃ HỦY<small>CANCELLED</small></div> }
+        </div>
+    }
+}
+</div>
+<div style="height:60px"></div>

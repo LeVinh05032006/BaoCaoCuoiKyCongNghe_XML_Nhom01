@@ -1,0 +1,34 @@
+@page
+@model SongXanhFerry.Pages.Admin.Bt03Model
+@{
+    ViewData["Title"] = "Bài 3 · SQL Server → XML";
+    ViewData["Sub"] = "Đọc bảng quan hệ trong SQL Server rồi ghi ra file XML (mỗi dòng là một phần tử, mỗi cột là một phần tử con).";
+}
+<partial name="_AdminMsg" model="Model" />
+<div class="alert @(Model.SqlOk ? "info" : "warn")">@Model.SqlInfo</div>
+<div class="cols even">
+    <div class="card">
+        <h3 style="margin-top:0">Xuất dữ liệu</h3>
+        <form method="post" asp-page-handler="Xuat" class="form-grid" style="grid-template-columns:1fr">
+            <label class="f">Bảng cần xuất
+                <select class="inp" name="bang">
+                    @foreach (var d in Schema.All) { <option value="@d.Name" selected="@(Model.Table == d.Name)">@d.Name — @d.Caption</option> }
+                    <option value="*" selected="@(Model.Table == "*")">Tất cả các bảng</option>
+                </select></label>
+            <label class="check"><input type="checkbox" name="ghide" value="1" /> Ghi đè luôn file dữ liệu chính của website (Data/*.xml)</label>
+            <div><button class="btn btn-primary" type="submit" disabled="@(!Model.SqlOk)">Xuất ra XML</button></div>
+        </form>
+        @if (Model.Counts.Count > 0)
+        {
+            <div class="table-wrap mt3"><table class="table"><thead><tr><th>Bảng</th><th class="num">Số dòng trong SQL Server</th></tr></thead><tbody>
+                @foreach (var c in Model.Counts) { <tr><td>@c.Ten</td><td class="num">@c.SoDong</td></tr> }
+            </tbody></table></div>
+        }
+        @if (Model.SavedFile.Length > 0) { <p class="mt3"><a class="btn btn-soft" href="/Admin/Tai?f=@Model.SavedFile&xem=true" target="_blank">Xem file</a> <a class="btn btn-ghost" href="/Admin/Tai?f=@Model.SavedFile">Tải về</a></p> }
+    </div>
+    <div class="card">
+        <h3 style="margin-top:0">Nội dung XML</h3>
+        @if (Model.Preview.Length > 0) { <pre class="codebox">@Model.Preview</pre> }
+        else { <p class="muted">Chọn một bảng và bấm “Xuất ra XML” để xem kết quả.</p> }
+    </div>
+</div>

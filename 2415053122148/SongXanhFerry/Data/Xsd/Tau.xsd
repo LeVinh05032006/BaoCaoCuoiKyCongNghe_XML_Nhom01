@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lược đồ XSD cho Data/Tau.xml (Tàu) - Sóng Xanh Ferry -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DanhSachTau">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Tau" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaTau" type="MaTauType"/>
+              <xs:element name="TenTau" type="TenTauType"/>
+              <xs:element name="LoaiTau" type="LoaiTauType"/>
+              <xs:element name="SoHang" type="SoHangType"/>
+              <xs:element name="SoCot" type="SoCotType"/>
+              <xs:element name="NamDong" type="NamDongType"/>
+              <xs:element name="TienNghi" type="TienNghiType"/>
+              <xs:element name="TrangThai" type="TrangThaiType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+      <xs:unique name="UniqueMaTau">
+        <xs:selector xpath="Tau"/>
+        <xs:field xpath="MaTau"/>
+      </xs:unique>
+  </xs:element>
+  <xs:simpleType name="MaTauType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="TA\d+"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TenTauType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="LoaiTauType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Tàu cao tốc"/>
+      <xs:enumeration value="Tàu thường"/>
+      <xs:enumeration value="Cano"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SoHangType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="26"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SoCotType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="2"/>
+      <xs:maxInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NamDongType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1950"/>
+      <xs:maxInclusive value="2100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TienNghiType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TrangThaiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Hoạt động"/>
+      <xs:enumeration value="Bảo dưỡng"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SongXanhFerry</RootNamespace>
+    <AssemblyName>SongXanhFerry</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Le Vinh - 2415053122148</Authors>
+    <Product>He thong quan ly dich vu van tai hanh khach duong thuy noi dia</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+    <PackageReference Include="MySqlConnector" Version="2.3.7" />
+  </ItemGroup>
+
+  <!-- Thu muc Data (XML, XSLT, SQL) duoc copy ra thu muc bin; khi chay bang F5 website doc truc tiep thu muc Data cua project -->
+  <ItemGroup>
+    <None Update="Data\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

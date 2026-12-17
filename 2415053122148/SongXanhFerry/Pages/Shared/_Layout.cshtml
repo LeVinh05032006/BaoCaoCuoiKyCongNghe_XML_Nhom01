@@ -1,0 +1,77 @@
+@{
+    string path = (Context.Request.Path.Value ?? "/").ToLowerInvariant();
+    string Act(string p) { return p == "/" ? (path == "/" ? "active" : "") : (path.StartsWith(p) ? "active" : ""); }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] == null ? AppInfo.Brand : ViewData["Title"] + " - " + AppInfo.Brand)</title>
+    <meta name="description" content="@AppInfo.Brand - @AppInfo.Slogan. Đặt vé tàu cao tốc Sa Kỳ - Lý Sơn, Lý Sơn - Đảo Bé, Cửa Đại - Cù Lao Chàm." />
+    <link rel="icon" href="~/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="public">
+    <partial name="_Icons" />
+    <header class="topbar">
+        <div class="container topbar-in">
+            <a class="brand" href="/">
+                <img class="logo-img" src="~/img/logo.png" alt="@AppInfo.Brand" />
+                <span><b>@AppInfo.Brand</b><small>@AppInfo.Slogan</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Mở menu" onclick="document.body.classList.toggle('nav-open')"><span></span><span></span><span></span></button>
+            <nav class="mainnav">
+                <a class="@Act("/")" href="/">Trang chủ</a>
+                <a class="@Act("/tim")" href="/#mua-ve">Mua vé</a>
+                <a class="@Act("/tuyengia")" href="/TuyenGia">Tuyến &amp; giá vé</a>
+                <a class="@Act("/doitau")" href="/DoiTau">Đội tàu</a>
+                <a class="@Act("/tracuu")" href="/TraCuu">Tra cứu vé</a>
+                <a class="@Act("/gioithieu")" href="/GioiThieu">Giới thiệu</a>
+                <a class="@Act("/lienhe")" href="/LienHe">Liên hệ</a>
+            </nav>
+            <div class="top-right">
+                <a class="hotline" href="tel:@AppInfo.Hotline.Replace(" ", "")"><svg class="ic"><use href="#i-phone" /></svg><span><small>Tổng đài</small><b>@AppInfo.Hotline</b></span></a>
+                <a class="btn btn-ghost btn-sm" href="/Admin">Quản trị</a>
+            </div>
+        </div>
+    </header>
+
+    <main>@RenderBody()</main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand light"><img class="logo-img" src="~/img/logo.png" alt="@AppInfo.Brand" /><span><b>@AppInfo.Brand</b><small>@AppInfo.Slogan</small></span></div>
+                <p class="muted-l">Đưa bạn ra đảo an toàn, đúng giờ và thoải mái. Tàu cao tốc trang bị đầy đủ áo phao, điều hòa và khoang hành lý.</p>
+            </div>
+            <div>
+                <h4>Dịch vụ</h4>
+                <a href="/Tim?di=BN01&amp;den=BN02">Vé tàu Sa Kỳ - Lý Sơn</a>
+                <a href="/Tim?di=BN02&amp;den=BN03">Vé cano Lý Sơn - Đảo Bé</a>
+                <a href="/Tim?di=BN04&amp;den=BN05">Vé tàu Cửa Đại - Cù Lao Chàm</a>
+                <a href="/TraCuu">Tra cứu &amp; hủy vé</a>
+            </div>
+            <div>
+                <h4>Thông tin</h4>
+                <a href="/TuyenGia">Bảng giá vé</a>
+                <a href="/DoiTau">Đội tàu</a>
+                <a href="/GioiThieu">Quy định &amp; lưu ý</a>
+                <a href="/LienHe">Liên hệ</a>
+            </div>
+            <div>
+                <h4>Hỗ trợ</h4>
+                <p class="muted-l">Tổng đài: <b>@AppInfo.Hotline</b><br />Hoạt động 05:30 - 21:00 mỗi ngày</p>
+                <a href="/Admin">Khu vực quản trị (12 bài tập)</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© @DateTime.Now.Year @AppInfo.Brand - Bài tập lớn kết thúc học phần</span>
+            <span>@AppInfo.Student · @AppInfo.StudentId · Lớp học phần @AppInfo.ClassName</span>
+        </div>
+    </footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
