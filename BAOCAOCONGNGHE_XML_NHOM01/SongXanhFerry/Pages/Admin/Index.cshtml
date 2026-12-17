@@ -9,20 +9,6 @@
 @if (Model.Loi.Length > 0) { <div class="alert err">Không đọc được dữ liệu: @Model.Loi</div> }
 @if (Model.LanUrls.Count > 0)
 {
-    <div class="card lan">
-        <h3 style="margin-top:0">Dùng chung trong mạng LAN</h3>
-        <p class="hint">Các máy khác cùng mạng Wi-Fi/LAN mở trình duyệt và nhập một trong các địa chỉ dưới đây để dùng chung hệ thống với máy này (dữ liệu nằm trên máy chủ nên mọi máy thấy cùng một dữ liệu).</p>
-        <ul class="lanlist">
-            @foreach (string u in Model.LanUrls)
-            {
-                <li><code>@u</code> <span class="muted">· khu quản trị: <code>@u/Admin</code></span></li>
-            }
-        </ul>
-        @if (Model.Local)
-        {
-            <p class="hint">Nếu máy khác không vào được: chạy bằng <code>ChayLAN.bat</code> (hoặc <code>dotnet run --urls "http://0.0.0.0:@Model.Port"</code>) và cho phép cổng @Model.Port qua Windows Firewall.</p>
-        }
-    </div>
 }
 <div class="kpis">
     <div class="kpi" style="--c:#1E8CFF"><small>Tuyến khai thác</small><b>@Model.Tuyen</b></div>
